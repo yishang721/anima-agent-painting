@@ -1,0 +1,33 @@
+双层权属声明
+============
+
+本仓库采用双层权属，两部分互不覆盖：
+
+1. 原创部分
+   LICENSE 中的 MIT 许可仅覆盖本仓库标注为原创的方法论、脚本与文档。
+
+2. 第三方引用部分
+   引用的第三方工作不受本 MIT 许可覆盖，包括但不限于含 CC BY-NC 的内容。
+   各项按 CREDITS.md 与 THIRD_PARTY.md 中列明的上游许可与署名要求执行。
+
+再分发或商用前，请分别核对两部分各自的许可条款。
+
+---
+
+Dual licensing notice
+
+This repository carries two separate ownership layers that do not override
+each other:
+
+1. Original work
+   The MIT license in the LICENSE file covers only the methodology, scripts
+   and documentation marked as original in this repository.
+
+2. Third-party references
+   Referenced third-party work — including, but not limited to, CC BY-NC
+   content — is not covered by that MIT license. Each item follows the
+   upstream license and attribution terms listed in CREDITS.md and
+   THIRD_PARTY.md.
+
+Check the respective terms of both layers before redistribution or
+commercial use.

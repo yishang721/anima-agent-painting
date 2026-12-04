@@ -300,6 +300,6 @@ python scripts/preflight.py --base <底模名> --lora <角色档相对路径>
 - **原创部分**（方法论、脚本、判词库、规则归纳）：**MIT 许可**，全文见 [LICENSE](./LICENSE)。
 - **第三方引用部分**：按各上游许可与署名要求执行，逐项见 [CREDITS.md](./CREDITS.md)。上游内容未打包进本仓库，仅含指针与思想引用。
 
-> 双层权属互不覆盖。未获再分发授权的部分不会随包分发，自备方法见 [THIRD_PARTY.md](./THIRD_PARTY.md)。
+> 双层权属互不覆盖，完整声明见 [NOTICE](./NOTICE)。未获再分发授权的部分不会随包分发，自备方法见 [THIRD_PARTY.md](./THIRD_PARTY.md)。
 
 脱敏处理记录见 [SANITIZE-REPORT.md](./SANITIZE-REPORT.md)。
