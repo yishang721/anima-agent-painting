@@ -1,0 +1,40 @@
+# 本机配置（含真实路径，绝不提交）
+config.local.json
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# 虚拟环境
+.venv/
+venv/
+env/
+
+# 生成物与大模型权重（不进仓库）
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+output/
+raw/
+logs/
+
+# 编辑器与系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 临时文件
+*.tmp
+*.bak
+*.log

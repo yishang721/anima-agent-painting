@@ -1,0 +1,8 @@
+Look carefully at how this picture is actually drawn and rendered.
+Answer each question on its own line, in the form "KEY: answer". Use the exact words from the question when choosing. No commentary.
+
+BACKGROUND: is the background a flat solid color area with a hard edge, or a soft gradient that fades?
+SHADING: are the shadows flat blocks of solid color with hard edges, or do they fade smoothly?
+LIGHT: is the light even and flat with no clear source, or does it come from one direction with a lit side and a shadow side?
+CONTRAST: is the image high contrast with deep dark shadows, or low contrast and evenly lit?
+TEXTURE: is the surface a clean flat color fill, or does it show visible texture and painterly brush strokes?

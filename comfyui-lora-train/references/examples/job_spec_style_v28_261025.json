@@ -1,0 +1,127 @@
+{
+  "jobname": "style_v28_261025",
+  "src_job": "<MOTHER_JOB>",
+  "dst_job": "<DST_JOB>",
+  "output_root": "<TRAIN_OUT>",
+  "base_model": "<BASE_MODEL>",
+  "character_lora": "yixiaoshang_anima28.safetensors",
+  "char_src": "<CHAR_LORA>",
+  "suffix": "_28",
+  "saves": "final",
+  "fuse_min": 420,
+  "watch_limit_min": 1800,
+  "test_dir": "<TEST_DIR>",
+  "plate_prefix": "stylev2",
+  "strengths": [
+    0.7,
+    1.0,
+    1.2,
+    1.5
+  ],
+  "styles": [
+    {
+      "short": "brush3",
+      "ds": "brush3_style",
+      "epochs": 4
+    },
+    {
+      "short": "brush4",
+      "ds": "brush4_style",
+      "epochs": 16
+    },
+    {
+      "short": "far_tarooo",
+      "ds": "far_tarooo_style",
+      "epochs": 10
+    },
+    {
+      "short": "min",
+      "ds": "min_style",
+      "epochs": 8
+    }
+  ],
+  "style_meta": {
+    "brush3": {
+      "label": "brush/nemui 阶段3",
+      "one_line": "项目负责人最爱的阶段",
+      "dataset_label": "material_library\\brush3",
+      "note": "原作多带签名水印，出图留意渗出"
+    },
+    "brush4": {
+      "label": "brush/nemui 阶段4+5",
+      "one_line": "阶段 4/5 的混合手感",
+      "dataset_label": "material_library\\brush4",
+      "note": "同源阶段更靠后，线条与上色比阶段3 更完整",
+      "strength_reco": "默认二选一（项目负责人 2026-10-26 定稿）：① 带角色 = 角色 0.3 + 本档 1.6；② 纯画风 = 角色档关（0）+ 本档 1.3，画师风格最浓。其他值可自定义。"
+    },
+    "far_tarooo": {
+      "label": "far_tarooo",
+      "one_line": "far_tarooo 画师手感",
+      "dataset_label": "material_library\\far_tarooo",
+      "note": "原作均带签名水印（出图查渗出）"
+    },
+    "min": {
+      "label": "min（minnn9）",
+      "one_line": "偏阴郁的画师底色",
+      "dataset_label": "material_library\\style_sample_set",
+      "note": "该画师画风整体偏阴郁、部分裸露属画师本体风格——出图偏暗不是练坏；不想要阴郁底色就降强度或换 brush3"
+    }
+  },
+  "ledger": {
+    "topic": "自训风格LoRA四档 28 层版",
+    "eco": "28 层 Anima 生态（anima_baseV10 + yixiaoshang_anima28）",
+    "baseline": "40 层同数据集四档 stylev2_*_final（母本 style_v2_261025）",
+    "accept_note": "28 层强度手感不保证从 40 层平移，按三联重标定；far_tarooo 水印、min 阴郁底色两项与 40 层一致",
+    "strength_note": "brush4 已定「角色0.3+1.6 / 无角色0+1.3」二选一；brush3 / far_tarooo / min 待项目方判定三联"
+  },
+  "five_groups": [
+    [
+      "01_sampleA_wd14",
+      "sampleA"
+    ],
+    [
+      "02_sampleB_wd14",
+      "sampleB"
+    ],
+    [
+      "03_sampleC_wd14",
+      "sampleC"
+    ],
+    [
+      "04_sampleD_wd14",
+      "sampleD"
+    ],
+    [
+      "05_sampleE_wd14",
+      "sampleE"
+    ]
+  ],
+  "rows": [
+    [
+      "sampleA",
+      "<SAMPLE_1>",
+      "sample_image_01"
+    ],
+    [
+      "sampleB",
+      "<SAMPLE_DIR>/sample_image_02.jpg",
+      "sample_image_02"
+    ],
+    [
+      "sampleC",
+      "<SAMPLE_2>",
+      "sample_image_03"
+    ],
+    [
+      "sampleD",
+      "<SAMPLE_3>",
+      "sample_image_04"
+    ],
+    [
+      "sampleE",
+      "<SAMPLE_4>",
+      "sample_image_05"
+    ]
+  ],
+  "base_src": "<OUTPUT_DIR>"
+}

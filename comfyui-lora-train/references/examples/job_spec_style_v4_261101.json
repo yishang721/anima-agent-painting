@@ -1,0 +1,68 @@
+{
+  "jobname": "style_v4_261101",
+  "src_job": "<SRC_JOB>",
+  "dst_job": "<TRAINER_HOME>/training_jobs/style_v4_261101",
+  "output_root": "<TRAIN_OUT>",
+  "base_model": "<BASE_MODEL>",
+  "character_lora": "yixiaoshang_anima28.safetensors",
+  "char_src": "<CHAR_LORA>",
+  "suffix": "_v4",
+  "saves": "final",
+  "fuse_min": 420,
+  "watch_limit_min": 1800,
+  "test_dir": "<RAW_DIR>/风格v4_测试_261101",
+  "plate_prefix": "stylev4",
+  "strengths": [0.7, 1.0, 1.2, 1.5],
+  "styles": [
+    {"short": "brush4", "ds": "brush4_style", "epochs": 11},
+    {"short": "far_tarooo", "ds": "far_tarooo_style", "epochs": 6},
+    {"short": "tiaoliang", "ds": "tiaoliang_style", "epochs": 12},
+    {"short": "omurice", "ds": "omurice_style", "epochs": 18}
+  ],
+  "style_meta": {
+    "brush4": {
+      "label": "brush/nemui 阶段4+5（v4 重训）",
+      "one_line": "阶段 4/5 混合手感，新增 70 张",
+      "dataset_label": "material_library\\brush4 + 原 brush4_style",
+      "note": "与老档 stylev2_brush4_28_final 做对比"
+    },
+    "far_tarooo": {
+      "label": "far_tarooo（v4 重训）",
+      "one_line": "far_tarooo 画师手感，新增 174 张",
+      "dataset_label": "material_library\\far_tarooo + 原 far_tarooo_style",
+      "note": "与老档 stylev2_far_tarooo_28_final 做对比"
+    },
+    "tiaoliang": {
+      "label": "style_sample_set_c（首训）",
+      "one_line": "style_sample_set_c画师风格",
+      "dataset_label": "material_library\\style_sample_set_c"
+    },
+    "omurice": {
+      "label": "style_sample_set_b（首训）",
+      "one_line": "Omurice炸黑輪画师风格",
+      "dataset_label": "material_library\\style_sample_set_b"
+    }
+  },
+  "ledger": {
+    "topic": "自训风格LoRA四档 28 层 v4（brush4/far 重训 + style_sample_set_c/Omurice 首训）",
+    "eco": "28 层 Anima 生态（anima_baseV10 + yixiaoshang_anima28）",
+    "baseline": "老档 stylev2_brush4_28_final / stylev2_far_tarooo_28_final；style_sample_set_c与 Omurice 为首次训练，无同档基线",
+    "accept_note": "项目负责人 2026-11-01 令：本批不做 caption 去重，保留渲染维度；只留 final，不留过程档。三联判图待定",
+    "strength_note": "待项目方判定三联后定"
+  },
+  "five_groups": [
+    ["01_sampleA_wd14", "sampleA"],
+    ["02_sampleB_wd14", "sampleB"],
+    ["03_sampleC_wd14", "sampleC"],
+    ["04_sampleD_wd14", "sampleD"],
+    ["05_sampleE_wd14", "sampleE"]
+  ],
+  "rows": [
+    ["sampleA", "<SAMPLE_1>", "sample_image_01"],
+    ["sampleB", "<SAMPLE_DIR>/sample_image_02.jpg", "sample_image_02"],
+    ["sampleC", "<SAMPLE_2>", "sample_image_03"],
+    ["sampleD", "<SAMPLE_3>", "sample_image_04"],
+    ["sampleE", "<SAMPLE_4>", "sample_image_05"]
+  ],
+  "base_src": "<OUTPUT_DIR>"
+}
