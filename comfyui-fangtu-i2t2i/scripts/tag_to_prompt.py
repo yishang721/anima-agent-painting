@@ -10,7 +10,7 @@
 
 两档丢弃表（2026-10-26 补）：
   · **character 模式**（角色档在岗 = 走身份锚）：连发色/瞳色/发型/尾巴/年龄一起丢。
-    理由：身份锚 `yixiaoshang + cat ears, white hair, halo` 已定死长相，源图的发色瞳色
+    理由：身份锚 `<TARGET_CHAR> + cat ears, white hair, halo` 已定死长相，源图的发色瞳色
     与锚打架，会把角色拉向"别人家孩子"。
   · **style 模式**（角色档关 = 纯画风 0+x.x）：**只丢 rating 与商标**，发色/瞳色/发型/
     尾巴/年龄全部保留。理由：没有锚兜底，把这些丢了人物就变成随机路人，不叫仿图。
@@ -30,7 +30,7 @@ import re
 import sys
 
 QUALITY = "masterpiece, best quality, score_7, safe, newest"
-ANCHOR = "yixiaoshang, 1boy, solo, male focus, cat ears, white hair, halo"
+ANCHOR = "<TARGET_CHAR>, 1boy, solo, male focus, cat ears, white hair, halo"
 KEEP_LITERAL = {"score_7", "newest", "score_8", "score_9"}
 
 # 任何模式都丢：rating / 商标 / 水印 / 日期 / 质量词
@@ -77,7 +77,7 @@ DROP_WITH_ANCHOR = [
     r"^\d\+?(boy|girl)s?$", r"^multiple_(boys|girls)$", r"^male_focus$",
     r"^(male|female)$", r"^solo$",
     # 年龄（2026-10-28 项目负责人纠正：**年龄描述词不要丢**，忠于原图）
-    # 身份锚 `yixiaoshang + cat ears, white hair, halo` 不带年龄信息，
+    # 身份锚 `<TARGET_CHAR> + cat ears, white hair, halo` 不带年龄信息，
     # 把 child / shota / otoko no ko 这类词丢掉 = 丢掉了源图真实的信息。
     # 只保留 loli（R18 词，本线过 SFW 硬门，不引入）。
     r"^loli$",

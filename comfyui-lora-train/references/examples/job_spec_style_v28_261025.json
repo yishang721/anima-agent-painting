@@ -4,7 +4,7 @@
   "dst_job": "<DST_JOB>",
   "output_root": "<TRAIN_OUT>",
   "base_model": "<BASE_MODEL>",
-  "character_lora": "yixiaoshang_anima28.safetensors",
+  "character_lora": "<TARGET_CHAR>_anima28.safetensors",
   "char_src": "<CHAR_LORA>",
   "suffix": "_28",
   "saves": "final",
@@ -69,7 +69,7 @@
   },
   "ledger": {
     "topic": "自训风格LoRA四档 28 层版",
-    "eco": "28 层 Anima 生态（anima_baseV10 + yixiaoshang_anima28）",
+    "eco": "28 层 Anima 生态（anima_baseV10 + <TARGET_CHAR>_anima28）",
     "baseline": "40 层同数据集四档 stylev2_*_final（母本 style_v2_261025）",
     "accept_note": "28 层强度手感不保证从 40 层平移，按三联重标定；far_tarooo 水印、min 阴郁底色两项与 40 层一致",
     "strength_note": "brush4 已定「角色0.3+1.6 / 无角色0+1.3」二选一；brush3 / far_tarooo / min 待项目方判定三联"

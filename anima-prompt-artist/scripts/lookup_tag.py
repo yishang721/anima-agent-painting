@@ -24,9 +24,22 @@ import os
 import re
 import sys
 
-V3 = r"<DRAW_ROOT>\sd-webui-aki\anima-stack\提示词生成器v3.0\提示词生成器.html"
-GRIMOIRE = r"<DRAW_ROOT>\tools\AI绘画提示词魔导书\index.html"
-WD14 = r"<DRAW_ROOT>\sd-webui-aki\anima-stack\lora-scripts-v1.12.0\wd14_tagger_model\SmilingWolf_wd-eva02-large-tagger-v3\selected_tags.csv"
+_SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+_CAND_ROOT = os.path.abspath(os.path.join(_SCRIPT_DIR, "..", "..", "..", ".."))
+_DRAW_ROOT = _CAND_ROOT if os.path.isdir(os.path.join(_CAND_ROOT, "sd-webui-aki")) else r"<DRAW_ROOT>"
+_STACK_DIR = os.path.join(_DRAW_ROOT, "sd-webui-aki", "anima-stack")
+if not os.path.isdir(_STACK_DIR):
+    _STACK_DIR = os.path.join(_DRAW_ROOT, "sd-webui-aki", "anima-stack-legacy")
+
+V3 = os.path.join(_STACK_DIR, "提示词生成器v3.0", "提示词生成器.html")
+GRIMOIRE = os.path.join(_DRAW_ROOT, "tools", "AI绘画提示词魔导书", "index.html")
+WD14 = os.path.join(
+    _STACK_DIR,
+    "lora-scripts-v1.12.0",
+    "wd14_tagger_model",
+    "SmilingWolf_wd-eva02-large-tagger-v3",
+    "selected_tags.csv",
+)
 
 WD14_CATEGORY = {
     "0": "general",
@@ -72,7 +85,7 @@ def load_v3(path):
         source = f.read()
 
     cats = re.findall(
-        r'\{id:"([^"]+)", name:"([^"]+)", icon:"([^"]*)", tags:`([^`]*)`\}',
+        r'\{\s*id\s*:\s*["\']([^"\']+)["\']\s*,\s*name\s*:\s*["\']([^"\']+)["\']\s*,\s*icon\s*:\s*["\']([^"\']*)["\']\s*,\s*tags\s*:\s*`([^`]*)`\s*\}',
         source, re.S)
     for cid, name, icon, body in cats:
         data["categories"].append({"id": cid, "name": name, "icon": icon})

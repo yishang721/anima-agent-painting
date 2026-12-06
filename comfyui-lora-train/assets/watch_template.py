@@ -35,9 +35,9 @@ STRENGTHS = {{STRENGTHS_PY}}
 # (短名, 数据集名, epochs)
 STYLES = {{STYLES_PY}}
 
-P1 = ("masterpiece, best quality, score_7, safe, newest, yixiaoshang, 1boy, solo, male focus, "
+P1 = ("masterpiece, best quality, score_7, safe, newest, <TARGET_CHAR>, 1boy, solo, male focus, "
       "cat ears, white hair, halo, standing relaxed and looking at the viewer, full body, clean white background")
-P2 = ("masterpiece, best quality, score_7, safe, newest, yixiaoshang, 1boy, solo, male focus, "
+P2 = ("masterpiece, best quality, score_7, safe, newest, <TARGET_CHAR>, 1boy, solo, male focus, "
       "cat ears, white hair, halo, standing in a lavender field at sunset, warm light, wind, looking at the viewer, upper body")
 P3 = ("masterpiece, best quality, score_7, safe, newest, 1boy, solo, male focus, short hair, "
       "holding a stuffed toy, sitting on the floor, looking at the viewer, full body, simple background")

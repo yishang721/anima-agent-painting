@@ -7,7 +7,7 @@
 
 用法:
     python preflight.py --base "Anima-2.9B-preview-v1.safetensors" \
-                        --lora "01_character/yixiaoshang-anima-v3final.safetensors"
+                        --lora "01_character/<TARGET_CHAR>-anima-v3final.safetensors"
     python preflight.py --base ... --lora ... --style brush3   # 额外校验风格档门牌
 
 退出码: 0 = 全部通过（可能有警告）/ 1 = 有硬失败 / 2 = 配置未指定（先询问项目方）
@@ -212,7 +212,7 @@ def report():
 def main():
     ap = argparse.ArgumentParser(description="仿图技能预检（底模+角色档必须指定）")
     ap.add_argument("--base", help="底模文件名，如 Anima-2.9B-preview-v1.safetensors")
-    ap.add_argument("--lora", help="角色档相对路径，如 01_character/yixiaoshang-anima-v3final.safetensors")
+    ap.add_argument("--lora", help="角色档相对路径，如 01_character/<TARGET_CHAR>-anima-v3final.safetensors")
     ap.add_argument("--style", help="要挂的风格档短名，如 brush3")
     ap.add_argument("--template", default=str(TEMPLATE), help="模板工作流 JSON")
     args = ap.parse_args()

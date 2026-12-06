@@ -109,8 +109,8 @@ highres, absurdres, year 2025
 | `stylev4_brush4_v4_final` | 28 | 1.3 起 | 单档 |
 | `omurice_clean_v2` | 28 | 1.2 | 炸黑轮 |
 | `taiyokun_v1` | 28 | 1.2 起 | TaiyoKun |
-| `yixiaoshang-anima28` | 28 | 0.5–0.85 | OC 角色档（连字符，不是下划线） |
-| `01_character\yixiaoshang-anima-v3final` | 40 | 按卡 | 40L 角色档 |
+| `<TARGET_CHAR>-anima28` | 28 | 0.5–0.85 | OC 角色档（连字符，不是下划线） |
+| `01_character\<TARGET_CHAR>-anima-v3final` | 40 | 按卡 | 40L 角色档 |
 
 - **纯画风三档 F**：**fangdongye 1.1 / tiaoliang 0.9 / wool 0.6** + masterpiece 0.5，总 3.1；只在角色档关 0 时用。
   （2026-12-02 项目规范：**fangdongye 降 1.1、wool 降 0.6**；权重在持续试验，以 experiments.py 现值为准；主档沿革 tiaoliang→far→brush3→fangdongye。）

@@ -36,8 +36,8 @@ DOCS = os.path.join(AI_LORA, "docs")
 DEFAULT_NEG = ("worst quality, low quality, score_1, score_2, score_3, blurry, jpeg artifacts, "
                "text, watermark, female, bad anatomy, bad hands, extra digits, deformed face")
 QUALITY = "masterpiece, best quality, score_7, safe, newest"
-CHAR_ANCHOR_28 = "yixiaoshang, 1boy, solo, male focus, cat ears, white hair, halo"
-CHAR_ANCHOR_40 = "yixiaoshang, 1boy, solo, male focus, cat ears, white hair, halo"
+CHAR_ANCHOR_28 = "<TARGET_CHAR>, 1boy, solo, male focus, cat ears, white hair, halo"
+CHAR_ANCHOR_40 = "<TARGET_CHAR>, 1boy, solo, male focus, cat ears, white hair, halo"
 
 
 def fmt_lr(v):

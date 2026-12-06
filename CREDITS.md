@@ -20,6 +20,7 @@
 | Anima 模型 | [circlestone-labs/Anima](https://huggingface.co/circlestone-labs/Anima) | 使用其模型生态，本仓库不含权重 | 见模型发布页 |
 | ComfyUI | [comfyanonymous/ComfyUI](https://github.com/comfyanonymous/ComfyUI) | 作为出图运行环境，不含其代码 | GPL-3.0 |
 | NovelAI tag 生成器（魔导书，未打包） | [WolfChen1996/NovelAI-tag-generator](https://github.com/WolfChen1996/NovelAI-tag-generator) | 思想引用：tag 分类法与查词机制；脚本按来源格式调用 | 见上游仓库；词表整理自 Danbooru / NovelAI |
+| 法典图鉴 · NovelAI 提示词（外链推荐，未打包） | 站点 [novelai.quicktagcloud.com](https://novelai.quicktagcloud.com) · 仓库 [AgIzT/NovelAI-Tag](https://github.com/AgIzT/NovelAI-Tag) | 只做外链推荐：提示词查词与画师/画风词典参考；本仓库不复制其词条或数据 | 代码 MIT；词条原文归各原编纂者；数据汇编 © AgIzT 不得再分发 |
 | Danbooru / NovelAI 标签体系 | [Danbooru](https://danbooru.donmai.us/) · [NovelAI](https://novelai.net/) | 标签词表的社区来源 | 见各站条款 |
 | controlnet_aux（DWPose / 线稿预处理） | [lllyasviel/ControlNet-aux](https://github.com/lllyasviel/ControlNet-aux) | 作为姿态 / 线稿预处理依赖，不含其代码 | Apache-2.0 / 见上游 |
 | SAM3 | SAM 系列分割模型 | 文本分割依赖，不含其权重 | 见上游模型页 |

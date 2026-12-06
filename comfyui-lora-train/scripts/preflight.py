@@ -14,7 +14,7 @@
 
 用法：
   python preflight.py --base anima_baseV10.safetensors \
-                      --character yixiaoshang_anima28.safetensors \
+                      --character <TARGET_CHAR>_anima28.safetensors \
                       --datasets brush3_style,brush4_style \
                       --epochs brush3_style=4,brush4_style=16
   python preflight.py --job "…/training_jobs/style_v28_261025"   # 按作业目录反查全部
@@ -384,7 +384,7 @@ def main():
         n_styles = max(1, len(rows))
         base = a.base or (rows[0]["dit"] if rows else None)
         if base:
-            check_models(base, a.character or "yixiaoshang_anima28.safetensors")
+            check_models(base, a.character or "<TARGET_CHAR>_anima28.safetensors")
         one_each = all(r.get("save_every") is None for r in rows)
         saves = 1 if one_each else 2
     else:

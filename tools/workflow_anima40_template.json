@@ -22,7 +22,7 @@
   "4": {
     "class_type": "CLIPTextEncode",
     "inputs": {
-      "text": "yixiaoshang, a young anime boy with short fluffy cream-white hair, large white cat ears with pink inner ears, a glowing golden angel halo floating above his head, and big golden yellow-green eyes. He wears an oversized zip-up hoodie split down the middle, white on the left side and black on the right side, over a white collared shirt with a blue-and-white porcelain-patterned collar and a pendant at his chest. Black cargo shorts, a black buckle garter strap on the thigh, a light blue cross band-aid on the knee, white crew socks and chunky black-and-white sneakers. Standing straight facing the viewer with both arms at his sides, plain white background, full body, clean cel-shaded anime illustration.",
+      "text": "<TARGET_CHAR>, a young anime boy with short fluffy cream-white hair, large white cat ears with pink inner ears, a glowing golden angel halo floating above his head, and big golden yellow-green eyes. He wears an oversized zip-up hoodie split down the middle, white on the left side and black on the right side, over a white collared shirt with a blue-and-white porcelain-patterned collar and a pendant at his chest. Black cargo shorts, a black buckle garter strap on the thigh, a light blue cross band-aid on the knee, white crew socks and chunky black-and-white sneakers. Standing straight facing the viewer with both arms at his sides, plain white background, full body, clean cel-shaded anime illustration.",
       "clip": [
         "2",
         0

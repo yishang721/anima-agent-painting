@@ -42,6 +42,23 @@
 
 ---
 
+## 3. 推荐在线词典：法典图鉴 · NovelAI 提示词
+
+写提示词时想查画师名 / 画风组 / 标签怎么写，推荐这个在线词典——图文并茂、按标签检索、点一下就复制，比翻纯文本词表直观。
+
+- **在线站**：https://novelai.quicktagcloud.com
+- **源码仓库**：https://github.com/AgIzT/NovelAI-Tag
+- **用途**：`anima-prompt-artist` / `comfyui-fangtu-i2t2i` 的查词参考。抄到的 NovelAI 写法按 [Anima 方言](../anima-prompt-artist/references/anima-dialect.md) 改写：`artist:foo_bar` → `@foo bar`，`{}` / `w::` → `(tag:1.2)`。
+- **为什么不打包**：
+  - 仓库代码是 MIT，但**词条原文归各原编纂者**，本项目无权转授；
+  - 数据汇编（schema / 分类 / 稳定 ID / 目录树）© AgIzT，**未经许可不得再分发**；
+  - 词表随社区更新，在线站更及时。
+- **自备方式**：直接用在线站即可，无需安装。想要离线版可从仓库 Releases 下载「法典图鉴本地版」，按上游说明部署；本仓库不分发任何词条数据。
+
+> 相关现成工作流见 [`workflows/`](./workflows/README.md)，含启动脚本空白模板。
+
+---
+
 ## 附：技能自带的可独立使用部分
 
 即使不装以上两份外部文件，以下内容在本仓库内自足：

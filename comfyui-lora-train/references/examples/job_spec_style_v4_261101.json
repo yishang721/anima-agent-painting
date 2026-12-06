@@ -4,7 +4,7 @@
   "dst_job": "<TRAINER_HOME>/training_jobs/style_v4_261101",
   "output_root": "<TRAIN_OUT>",
   "base_model": "<BASE_MODEL>",
-  "character_lora": "yixiaoshang_anima28.safetensors",
+  "character_lora": "<TARGET_CHAR>_anima28.safetensors",
   "char_src": "<CHAR_LORA>",
   "suffix": "_v4",
   "saves": "final",
@@ -45,7 +45,7 @@
   },
   "ledger": {
     "topic": "自训风格LoRA四档 28 层 v4（brush4/far 重训 + style_sample_set_c/Omurice 首训）",
-    "eco": "28 层 Anima 生态（anima_baseV10 + yixiaoshang_anima28）",
+    "eco": "28 层 Anima 生态（anima_baseV10 + <TARGET_CHAR>_anima28）",
     "baseline": "老档 stylev2_brush4_28_final / stylev2_far_tarooo_28_final；style_sample_set_c与 Omurice 为首次训练，无同档基线",
     "accept_note": "项目负责人 2026-11-01 令：本批不做 caption 去重，保留渲染维度；只留 final，不留过程档。三联判图待定",
     "strength_note": "待项目方判定三联后定"

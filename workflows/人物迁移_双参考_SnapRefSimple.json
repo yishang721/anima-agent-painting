@@ -1,0 +1,1808 @@
+{
+  "last_node_id": 15,
+  "last_link_id": 16,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "Note",
+      "pos": [
+        40,
+        40
+      ],
+      "size": {
+        "0": 720,
+        "1": 210
+      },
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "【人物迁移 · 双参考稳态路线 A（SnapRefSimple）】\n① 参考图放 H3\\user_data\\input\\：pos1 选同姿态全身(如 ref_sit1.png @1.0)，pos2 选领口吊坠特写(如 r2_collar_pendant.png @0.8)。\n② 换场景时贴入从零源的正负向，只替换角色段并同步清理末尾 nltags 里原颜色/服装词。\n③ 8G 卡在 4 LoRA 下仅稳跑 2 张 separate；要塞 3 张以上特写请改用《人物迁移_多特写拼图_SnapRefStitch.json》！\n④ 禁止挂 <TARGET_CHAR>-anima28 角色 LoRA（会把画风与背景染偏）。"
+      ],
+      "title": "怎么用"
+    },
+    {
+      "id": 2,
+      "type": "UNETLoader",
+      "pos": [
+        40,
+        320
+      ],
+      "size": {
+        "0": 330,
+        "1": 100
+      },
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "unet_name",
+          "type": [
+            "Anima-2.9B-preview-v1.safetensors",
+            "PVCStyleModelMovable_anima10.safetensors",
+            "anima_baseV10.safetensors",
+            "krea2_turbo_nvfp4.safetensors",
+            "miaomiaoRealskin_anima13.safetensors",
+            "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+            "minimax_h3_fl2va_pruned_nvfp4.safetensors",
+            "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+            "minimax_h3_ref2va_pruned_nvfp4.safetensors",
+            "nyaIrisAnima_29BV30.safetensors",
+            "waiANIMA_v10Base10.safetensors"
+          ],
+          "link": null
+        },
+        {
+          "name": "weight_dtype",
+          "type": [
+            "default",
+            "fp8_e4m3fn",
+            "fp8_e4m3fn_fast",
+            "fp8_e5m2"
+          ],
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            1
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "waiANIMA_v10Base10.safetensors",
+        "default"
+      ],
+      "title": "底模 Anima 28L"
+    },
+    {
+      "id": 3,
+      "type": "CLIPLoader",
+      "pos": [
+        40,
+        460
+      ],
+      "size": {
+        "0": 330,
+        "1": 110
+      },
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip_name",
+          "type": [
+            "PVCStyleModelMovable_anima10_txt.safetensors",
+            "miaomiaoRealskin_anima13_txt.safetensors",
+            "qwen3-vl-4b-heretic_nvfp4.safetensors",
+            "qwen3vl_32b_h3_generation_tail_50_63_int8_convrot.safetensors",
+            "qwen3vl_32b_h3_ultra_uncensored_heretic_int8_convrot.safetensors",
+            "qwen3vl_4b_int8_convrot.safetensors",
+            "qwen_3_06b_base.safetensors"
+          ],
+          "link": null
+        },
+        {
+          "name": "type",
+          "type": [
+            "stable_diffusion",
+            "stable_cascade",
+            "sd3",
+            "stable_audio",
+            "mochi",
+            "ltxv",
+            "pixart",
+            "cosmos",
+            "lumina2",
+            "wan",
+            "hidream",
+            "chroma",
+            "ace",
+            "omnigen2",
+            "qwen_image",
+            "hunyuan_image",
+            "flux2",
+            "ovis",
+            "longcat_image",
+            "cogvideox",
+            "lens",
+            "pixeldit",
+            "ideogram4",
+            "boogu",
+            "krea2",
+            "joyimage",
+            "mage",
+            "minimax",
+            "yue2"
+          ],
+          "link": null
+        },
+        {
+          "name": "device",
+          "type": [
+            "default",
+            "cpu"
+          ],
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            5,
+            6,
+            14
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen_3_06b_base.safetensors",
+        "stable_diffusion",
+        "default"
+      ],
+      "title": "文本编码器"
+    },
+    {
+      "id": 4,
+      "type": "VAELoader",
+      "pos": [
+        40,
+        600
+      ],
+      "size": {
+        "0": 330,
+        "1": 80
+      },
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "vae_name",
+          "type": [
+            "PVCStyleModelMovable_anima10_vae.safetensors",
+            "animevae.pt",
+            "kl-f8-anime2.ckpt",
+            "miaomiaoAnimeReality_ani11_vae.safetensors",
+            "minimax_h3_audio_vae_fp32.safetensors",
+            "minimax_h3_video_vae_fp16.safetensors",
+            "minimax_h3_video_vae_int8_convrot.safetensors",
+            "qwenImage_qwenImageVAE.safetensors",
+            "qwen_image_vae.safetensors",
+            "sdxl_vae_fp16fix.safetensors",
+            "pixel_space"
+          ],
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            12,
+            15
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "qwen_image_vae.safetensors"
+      ],
+      "title": "VAE"
+    },
+    {
+      "id": 5,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        440,
+        320
+      ],
+      "size": {
+        "0": 360,
+        "1": 100
+      },
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 1
+        },
+        {
+          "name": "lora_name",
+          "type": [
+            "01_character\\YouLiKe.safetensors",
+            "01_character\\animaguest_xiaowangzi.safetensors",
+            "01_character\\<TARGET_CHAR>-anima-v3final.safetensors",
+            "01_character\\<TARGET_CHAR>-anima28.safetensors",
+            "01_character\\<TARGET_CHAR>-illv3final.safetensors",
+            "01_character\\<TARGET_CHAR>-ponyxl-v1.safetensors",
+            "02_style\\2.5DRealisticV2.safetensors",
+            "02_style\\@tldhfdy_style.safetensors",
+            "02_style\\Adjust_D_ILL.safetensors",
+            "02_style\\KawaiiStyleVB.safetensors",
+            "02_style\\Midis_Defeat2[IL].safetensors",
+            "02_style\\OtherStyle_03-000003.safetensors",
+            "02_style\\USNR_STYLE_ILL_V1_lokr3-000024.safetensors",
+            "02_style\\anima-base-1-light-concepts-v31.safetensors",
+            "02_style\\anima-base-1-masterpiece-v51.safetensors",
+            "02_style\\anima-base-1-painterly-v2.safetensors",
+            "02_style\\better_d_style_pixiv7.safetensors",
+            "02_style\\miaomiaobase.safetensors",
+            "02_style\\nai画风-000004.safetensors",
+            "02_style\\style3.0.safetensors",
+            "03_clothing\\FutaTentAnimaV1.safetensors",
+            "03_clothing\\HandUnderClothesBottomAnima.safetensors",
+            "03_clothing\\HandUnderClothesSideAnima2.safetensors",
+            "03_clothing\\Tearing Clothes Off (Wardrobe) Anima.safetensors",
+            "03_clothing\\Tearing Clothes Off (Wardrobe) Illustrious.safetensors",
+            "03_clothing\\TentPitchV1.safetensors",
+            "03_clothing\\naked ribbon.safetensors",
+            "03_clothing\\naked ribbon_illustrious_V2.0.safetensors",
+            "04_concept\\FutaTentAnimaV1.safetensors",
+            "04_concept\\HandUnderClothesBottomAnima.safetensors",
+            "04_concept\\HandUnderClothesSideAnima2.safetensors",
+            "04_concept\\Pov_sex_looking_down_update-000006.safetensors",
+            "04_concept\\Sex_slave_training.safetensors",
+            "04_concept\\TBF_Anima_v1-000018.safetensors",
+            "04_concept\\Tearing Clothes Off (Wardrobe) Anima.safetensors",
+            "04_concept\\Tearing Clothes Off (Wardrobe) Illustrious.safetensors",
+            "04_concept\\TentPitchV1.safetensors",
+            "04_concept\\grabbing_shoulders_from_behind_sex_v2-1-000014.safetensors",
+            "04_concept\\gsfb_anima-step00002600.safetensors",
+            "04_concept\\gyakuebi_anima_V1.0.safetensors",
+            "04_concept\\gyakuebi_illustrious_V1.0.safetensors",
+            "04_concept\\multiple_oral_anima_anima_3265874_epoch_10.safetensors",
+            "04_concept\\multiview_oralsex.safetensors",
+            "04_concept\\naked ribbon.safetensors",
+            "04_concept\\naked ribbon_illustrious_V2.0.safetensors",
+            "04_concept\\sex_toy_transformationAnima.safetensors",
+            "04_concept\\sex_toy_transformationNmode_Illustrious-sv_fro_0.975.safetensors",
+            "04_concept\\shibari_anima_V1.0.safetensors",
+            "04_concept\\shibari_illustrious_V2.0.safetensors",
+            "04_concept\\toy-v2-b1-15.safetensors",
+            "04_concept\\toybox-xl-ill-v2.safetensors",
+            "05_pose\\HandUnderClothesBottomAnima.safetensors",
+            "05_pose\\HandUnderClothesSideAnima2.safetensors",
+            "05_pose\\Pov_sex_looking_down_update-000006.safetensors",
+            "05_pose\\arched_back_kiss_anima_anima_3263769.safetensors",
+            "05_pose\\grabbing_shoulders_from_behind_sex_v2-1-000014.safetensors",
+            "05_pose\\gsfb_anima-step00002600.safetensors",
+            "05_pose\\gyakuebi_anima_V1.0.safetensors",
+            "05_pose\\gyakuebi_illustrious_V1.0.safetensors",
+            "05_pose\\manguri_anima_V1.0.safetensors",
+            "05_pose\\manguri_illustrious_V2.1.safetensors",
+            "05_pose\\multiple_oral_anima_anima_3265874_epoch_10.safetensors",
+            "05_pose\\multiview_oralsex.safetensors",
+            "05_pose\\sex from behind_XL_illustrious_V1.0.safetensors",
+            "05_pose\\sex from behind_anima_V1.0.safetensors",
+            "05_pose\\sex_with_arch_back_kiss.safetensors",
+            "05_pose\\shibari_anima_V1.0.safetensors",
+            "05_pose\\shibari_illustrious_V2.0.safetensors",
+            "06_detail\\AddMicroDetails_Anima_v1.safetensors",
+            "06_detail\\AddMicroDetails_Illustrious_v7.safetensors",
+            "06_detail\\Adjust_D_ILL.safetensors",
+            "06_detail\\FixHands_Anima_v1.safetensors",
+            "06_detail\\anima-highres-aesthetic-boost.safetensors",
+            "06_detail\\anima_context_detailer_base10.safetensors",
+            "07_speed\\anima-turbo-lora-v0.2.safetensors",
+            "08_anima\\@tldhfdy_style.safetensors",
+            "08_anima\\AddMicroDetails_Anima_v1.safetensors",
+            "08_anima\\AnimaEditV1.safetensors",
+            "08_anima\\FutaTentAnimaV1.safetensors",
+            "08_anima\\HandUnderClothesBottomAnima.safetensors",
+            "08_anima\\HandUnderClothesSideAnima2.safetensors",
+            "08_anima\\TBF_Anima_v1-000018.safetensors",
+            "08_anima\\Tearing Clothes Off (Wardrobe) Anima.safetensors",
+            "08_anima\\YouLiKe.safetensors",
+            "08_anima\\anima-base-1-light-concepts-v31.safetensors",
+            "08_anima\\anima-base-1-masterpiece-v51.safetensors",
+            "08_anima\\anima-base-1-painterly-v2.safetensors",
+            "08_anima\\anima-turbo-lora-v0.2.safetensors",
+            "08_anima\\anima_context_detailer_base10.safetensors",
+            "08_anima\\arched_back_kiss_anima_anima_3263769.safetensors",
+            "08_anima\\gsfb_anima-step00002600.safetensors",
+            "08_anima\\gyakuebi_anima_V1.0.safetensors",
+            "08_anima\\manguri_anima_V1.0.safetensors",
+            "08_anima\\multiple_oral_anima_anima_3265874_epoch_10.safetensors",
+            "08_anima\\naked ribbon.safetensors",
+            "08_anima\\sex from behind_anima_V1.0.safetensors",
+            "08_anima\\sex_toy_transformationAnima.safetensors",
+            "08_anima\\shibari_anima_V1.0.safetensors",
+            "08_anima\\style3.0.safetensors",
+            "08_anima\\toy-v2-b1-15.safetensors",
+            "09_edit\\AnimaEditV1.safetensors",
+            "09_edit\\Extend Image (Anima Edit) v1.safetensors",
+            "2.5DRealisticV2.safetensors",
+            "98_snapshots\\v2c_e000095.safetensors",
+            "98_snapshots\\v2c_e000100.safetensors",
+            "ATRex_style-12V2Rev.safetensors",
+            "AddMicroDetails_Anima_v1.safetensors",
+            "AddMicroDetails_Illustrious_v7.safetensors",
+            "Adjust_D_ILL.safetensors",
+            "FutaTentAnimaV1.safetensors",
+            "HandUnderClothesBottomAnima.safetensors",
+            "HandUnderClothesSideAnima2.safetensors",
+            "KawaiiStyleVB.safetensors",
+            "Midis_Defeat2[IL].safetensors",
+            "OtherStyle_03-000003.safetensors",
+            "Pov_sex_looking_down_update-000006.safetensors",
+            "Sex_slave_training.safetensors",
+            "TBF_Anima_v1-000018.safetensors",
+            "Tearing Clothes Off (Wardrobe) Anima.safetensors",
+            "Tearing Clothes Off (Wardrobe) Illustrious.safetensors",
+            "TentPitchV1.safetensors",
+            "USNR_STYLE_ILL_V1_lokr3-000024.safetensors",
+            "anima28_final.safetensors",
+            "anima_ref_adapter_v2_r64.safetensors",
+            "anima_v3_000026.safetensors",
+            "anima_v3_000039.safetensors",
+            "anima_v3_final.safetensors",
+            "animaguest_skin_ep199.safetensors",
+            "animaguest_skin_ep99.safetensors",
+            "arched_back_kiss_anima_anima_3263769.safetensors",
+            "better_d_style_pixiv7.safetensors",
+            "fangdongye_style_28.safetensors",
+            "grabbing_shoulders_from_behind_sex_v2-1-000014.safetensors",
+            "gsfb_anima-step00002600.safetensors",
+            "gyakuebi_anima_V1.0.safetensors",
+            "gyakuebi_illustrious_V1.0.safetensors",
+            "illv2_final.safetensors",
+            "illv3_001000.safetensors",
+            "illv3_002000.safetensors",
+            "illv3_003000.safetensors",
+            "illv3_004000.safetensors",
+            "illv3_005000.safetensors",
+            "illv3_006000.safetensors",
+            "illv3_007000.safetensors",
+            "illv3_final.safetensors",
+            "manguri_anima_V1.0.safetensors",
+            "manguri_illustrious_V2.1.safetensors",
+            "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+            "minimax_h3_turbo_v4_step600_ema.safetensors",
+            "multiple_oral_anima_anima_3265874_epoch_10.safetensors",
+            "multiview_oralsex.safetensors",
+            "naked ribbon.safetensors",
+            "naked ribbon_illustrious_V2.0.safetensors",
+            "omurice_clean_v2.safetensors",
+            "ponyxl_v1_final.safetensors",
+            "sex from behind_XL_illustrious_V1.0.safetensors",
+            "sex from behind_anima_V1.0.safetensors",
+            "sex_toy_transformationAnima.safetensors",
+            "sex_toy_transformationNmode_Illustrious-sv_fro_0.975.safetensors",
+            "sex_with_arch_back_kiss.safetensors",
+            "shibari_anima_V1.0.safetensors",
+            "shibari_illustrious_V2.0.safetensors",
+            "snapref_v2s_pre1_fp8.safetensors",
+            "style-noobvp1-fangdongyeV2.2-000013.safetensors",
+            "stylev2_brush3_28_final.safetensors",
+            "stylev2_brush3_final.safetensors",
+            "stylev2_brush4_final.safetensors",
+            "stylev2_fangdongye_28_final.safetensors",
+            "stylev2_fartarooo_final.safetensors",
+            "stylev2_ikutsukisakito_28_final.safetensors",
+            "stylev2_min_28_final.safetensors",
+            "stylev2_min_final.safetensors",
+            "stylev4_brush4_v4_final.safetensors",
+            "stylev4_far_tarooo_v4_final.safetensors",
+            "stylev4_tiaoliang_v4_final.safetensors",
+            "taiyokun_v1.safetensors",
+            "tiaoliang_v1_step40.safetensors",
+            "toy-v2-b1-15.safetensors",
+            "toybox-xl-ill-v2.safetensors",
+            "v2final.safetensors",
+            "v3final.safetensors",
+            "wool_style_28_final.safetensors",
+            "<TARGET_CHAR>_anima28.safetensors"
+          ],
+          "link": null
+        },
+        {
+          "name": "strength_model",
+          "type": "FLOAT",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            2
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly"
+      },
+      "widgets_values": [
+        "stylev4_tiaoliang_v4_final.safetensors",
+        1.4
+      ],
+      "title": "风格档①跳良 1.4"
+    },
+    {
+      "id": 6,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        440,
+        460
+      ],
+      "size": {
+        "0": 360,
+        "1": 100
+      },
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 2
+        },
+        {
+          "name": "lora_name",
+          "type": [
+            "01_character\\YouLiKe.safetensors",
+            "01_character\\animaguest_xiaowangzi.safetensors",
+            "01_character\\<TARGET_CHAR>-anima-v3final.safetensors",
+            "01_character\\<TARGET_CHAR>-anima28.safetensors",
+            "01_character\\<TARGET_CHAR>-illv3final.safetensors",
+            "01_character\\<TARGET_CHAR>-ponyxl-v1.safetensors",
+            "02_style\\2.5DRealisticV2.safetensors",
+            "02_style\\@tldhfdy_style.safetensors",
+            "02_style\\Adjust_D_ILL.safetensors",
+            "02_style\\KawaiiStyleVB.safetensors",
+            "02_style\\Midis_Defeat2[IL].safetensors",
+            "02_style\\OtherStyle_03-000003.safetensors",
+            "02_style\\USNR_STYLE_ILL_V1_lokr3-000024.safetensors",
+            "02_style\\anima-base-1-light-concepts-v31.safetensors",
+            "02_style\\anima-base-1-masterpiece-v51.safetensors",
+            "02_style\\anima-base-1-painterly-v2.safetensors",
+            "02_style\\better_d_style_pixiv7.safetensors",
+            "02_style\\miaomiaobase.safetensors",
+            "02_style\\nai画风-000004.safetensors",
+            "02_style\\style3.0.safetensors",
+            "03_clothing\\FutaTentAnimaV1.safetensors",
+            "03_clothing\\HandUnderClothesBottomAnima.safetensors",
+            "03_clothing\\HandUnderClothesSideAnima2.safetensors",
+            "03_clothing\\Tearing Clothes Off (Wardrobe) Anima.safetensors",
+            "03_clothing\\Tearing Clothes Off (Wardrobe) Illustrious.safetensors",
+            "03_clothing\\TentPitchV1.safetensors",
+            "03_clothing\\naked ribbon.safetensors",
+            "03_clothing\\naked ribbon_illustrious_V2.0.safetensors",
+            "04_concept\\FutaTentAnimaV1.safetensors",
+            "04_concept\\HandUnderClothesBottomAnima.safetensors",
+            "04_concept\\HandUnderClothesSideAnima2.safetensors",
+            "04_concept\\Pov_sex_looking_down_update-000006.safetensors",
+            "04_concept\\Sex_slave_training.safetensors",
+            "04_concept\\TBF_Anima_v1-000018.safetensors",
+            "04_concept\\Tearing Clothes Off (Wardrobe) Anima.safetensors",
+            "04_concept\\Tearing Clothes Off (Wardrobe) Illustrious.safetensors",
+            "04_concept\\TentPitchV1.safetensors",
+            "04_concept\\grabbing_shoulders_from_behind_sex_v2-1-000014.safetensors",
+            "04_concept\\gsfb_anima-step00002600.safetensors",
+            "04_concept\\gyakuebi_anima_V1.0.safetensors",
+            "04_concept\\gyakuebi_illustrious_V1.0.safetensors",
+            "04_concept\\multiple_oral_anima_anima_3265874_epoch_10.safetensors",
+            "04_concept\\multiview_oralsex.safetensors",
+            "04_concept\\naked ribbon.safetensors",
+            "04_concept\\naked ribbon_illustrious_V2.0.safetensors",
+            "04_concept\\sex_toy_transformationAnima.safetensors",
+            "04_concept\\sex_toy_transformationNmode_Illustrious-sv_fro_0.975.safetensors",
+            "04_concept\\shibari_anima_V1.0.safetensors",
+            "04_concept\\shibari_illustrious_V2.0.safetensors",
+            "04_concept\\toy-v2-b1-15.safetensors",
+            "04_concept\\toybox-xl-ill-v2.safetensors",
+            "05_pose\\HandUnderClothesBottomAnima.safetensors",
+            "05_pose\\HandUnderClothesSideAnima2.safetensors",
+            "05_pose\\Pov_sex_looking_down_update-000006.safetensors",
+            "05_pose\\arched_back_kiss_anima_anima_3263769.safetensors",
+            "05_pose\\grabbing_shoulders_from_behind_sex_v2-1-000014.safetensors",
+            "05_pose\\gsfb_anima-step00002600.safetensors",
+            "05_pose\\gyakuebi_anima_V1.0.safetensors",
+            "05_pose\\gyakuebi_illustrious_V1.0.safetensors",
+            "05_pose\\manguri_anima_V1.0.safetensors",
+            "05_pose\\manguri_illustrious_V2.1.safetensors",
+            "05_pose\\multiple_oral_anima_anima_3265874_epoch_10.safetensors",
+            "05_pose\\multiview_oralsex.safetensors",
+            "05_pose\\sex from behind_XL_illustrious_V1.0.safetensors",
+            "05_pose\\sex from behind_anima_V1.0.safetensors",
+            "05_pose\\sex_with_arch_back_kiss.safetensors",
+            "05_pose\\shibari_anima_V1.0.safetensors",
+            "05_pose\\shibari_illustrious_V2.0.safetensors",
+            "06_detail\\AddMicroDetails_Anima_v1.safetensors",
+            "06_detail\\AddMicroDetails_Illustrious_v7.safetensors",
+            "06_detail\\Adjust_D_ILL.safetensors",
+            "06_detail\\FixHands_Anima_v1.safetensors",
+            "06_detail\\anima-highres-aesthetic-boost.safetensors",
+            "06_detail\\anima_context_detailer_base10.safetensors",
+            "07_speed\\anima-turbo-lora-v0.2.safetensors",
+            "08_anima\\@tldhfdy_style.safetensors",
+            "08_anima\\AddMicroDetails_Anima_v1.safetensors",
+            "08_anima\\AnimaEditV1.safetensors",
+            "08_anima\\FutaTentAnimaV1.safetensors",
+            "08_anima\\HandUnderClothesBottomAnima.safetensors",
+            "08_anima\\HandUnderClothesSideAnima2.safetensors",
+            "08_anima\\TBF_Anima_v1-000018.safetensors",
+            "08_anima\\Tearing Clothes Off (Wardrobe) Anima.safetensors",
+            "08_anima\\YouLiKe.safetensors",
+            "08_anima\\anima-base-1-light-concepts-v31.safetensors",
+            "08_anima\\anima-base-1-masterpiece-v51.safetensors",
+            "08_anima\\anima-base-1-painterly-v2.safetensors",
+            "08_anima\\anima-turbo-lora-v0.2.safetensors",
+            "08_anima\\anima_context_detailer_base10.safetensors",
+            "08_anima\\arched_back_kiss_anima_anima_3263769.safetensors",
+            "08_anima\\gsfb_anima-step00002600.safetensors",
+            "08_anima\\gyakuebi_anima_V1.0.safetensors",
+            "08_anima\\manguri_anima_V1.0.safetensors",
+            "08_anima\\multiple_oral_anima_anima_3265874_epoch_10.safetensors",
+            "08_anima\\naked ribbon.safetensors",
+            "08_anima\\sex from behind_anima_V1.0.safetensors",
+            "08_anima\\sex_toy_transformationAnima.safetensors",
+            "08_anima\\shibari_anima_V1.0.safetensors",
+            "08_anima\\style3.0.safetensors",
+            "08_anima\\toy-v2-b1-15.safetensors",
+            "09_edit\\AnimaEditV1.safetensors",
+            "09_edit\\Extend Image (Anima Edit) v1.safetensors",
+            "2.5DRealisticV2.safetensors",
+            "98_snapshots\\v2c_e000095.safetensors",
+            "98_snapshots\\v2c_e000100.safetensors",
+            "ATRex_style-12V2Rev.safetensors",
+            "AddMicroDetails_Anima_v1.safetensors",
+            "AddMicroDetails_Illustrious_v7.safetensors",
+            "Adjust_D_ILL.safetensors",
+            "FutaTentAnimaV1.safetensors",
+            "HandUnderClothesBottomAnima.safetensors",
+            "HandUnderClothesSideAnima2.safetensors",
+            "KawaiiStyleVB.safetensors",
+            "Midis_Defeat2[IL].safetensors",
+            "OtherStyle_03-000003.safetensors",
+            "Pov_sex_looking_down_update-000006.safetensors",
+            "Sex_slave_training.safetensors",
+            "TBF_Anima_v1-000018.safetensors",
+            "Tearing Clothes Off (Wardrobe) Anima.safetensors",
+            "Tearing Clothes Off (Wardrobe) Illustrious.safetensors",
+            "TentPitchV1.safetensors",
+            "USNR_STYLE_ILL_V1_lokr3-000024.safetensors",
+            "anima28_final.safetensors",
+            "anima_ref_adapter_v2_r64.safetensors",
+            "anima_v3_000026.safetensors",
+            "anima_v3_000039.safetensors",
+            "anima_v3_final.safetensors",
+            "animaguest_skin_ep199.safetensors",
+            "animaguest_skin_ep99.safetensors",
+            "arched_back_kiss_anima_anima_3263769.safetensors",
+            "better_d_style_pixiv7.safetensors",
+            "fangdongye_style_28.safetensors",
+            "grabbing_shoulders_from_behind_sex_v2-1-000014.safetensors",
+            "gsfb_anima-step00002600.safetensors",
+            "gyakuebi_anima_V1.0.safetensors",
+            "gyakuebi_illustrious_V1.0.safetensors",
+            "illv2_final.safetensors",
+            "illv3_001000.safetensors",
+            "illv3_002000.safetensors",
+            "illv3_003000.safetensors",
+            "illv3_004000.safetensors",
+            "illv3_005000.safetensors",
+            "illv3_006000.safetensors",
+            "illv3_007000.safetensors",
+            "illv3_final.safetensors",
+            "manguri_anima_V1.0.safetensors",
+            "manguri_illustrious_V2.1.safetensors",
+            "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+            "minimax_h3_turbo_v4_step600_ema.safetensors",
+            "multiple_oral_anima_anima_3265874_epoch_10.safetensors",
+            "multiview_oralsex.safetensors",
+            "naked ribbon.safetensors",
+            "naked ribbon_illustrious_V2.0.safetensors",
+            "omurice_clean_v2.safetensors",
+            "ponyxl_v1_final.safetensors",
+            "sex from behind_XL_illustrious_V1.0.safetensors",
+            "sex from behind_anima_V1.0.safetensors",
+            "sex_toy_transformationAnima.safetensors",
+            "sex_toy_transformationNmode_Illustrious-sv_fro_0.975.safetensors",
+            "sex_with_arch_back_kiss.safetensors",
+            "shibari_anima_V1.0.safetensors",
+            "shibari_illustrious_V2.0.safetensors",
+            "snapref_v2s_pre1_fp8.safetensors",
+            "style-noobvp1-fangdongyeV2.2-000013.safetensors",
+            "stylev2_brush3_28_final.safetensors",
+            "stylev2_brush3_final.safetensors",
+            "stylev2_brush4_final.safetensors",
+            "stylev2_fangdongye_28_final.safetensors",
+            "stylev2_fartarooo_final.safetensors",
+            "stylev2_ikutsukisakito_28_final.safetensors",
+            "stylev2_min_28_final.safetensors",
+            "stylev2_min_final.safetensors",
+            "stylev4_brush4_v4_final.safetensors",
+            "stylev4_far_tarooo_v4_final.safetensors",
+            "stylev4_tiaoliang_v4_final.safetensors",
+            "taiyokun_v1.safetensors",
+            "tiaoliang_v1_step40.safetensors",
+            "toy-v2-b1-15.safetensors",
+            "toybox-xl-ill-v2.safetensors",
+            "v2final.safetensors",
+            "v3final.safetensors",
+            "wool_style_28_final.safetensors",
+            "<TARGET_CHAR>_anima28.safetensors"
+          ],
+          "link": null
+        },
+        {
+          "name": "strength_model",
+          "type": "FLOAT",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            3
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly"
+      },
+      "widgets_values": [
+        "stylev4_far_tarooo_v4_final.safetensors",
+        0.7
+      ],
+      "title": "风格档②far 0.7"
+    },
+    {
+      "id": 7,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        440,
+        600
+      ],
+      "size": {
+        "0": 360,
+        "1": 100
+      },
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 3
+        },
+        {
+          "name": "lora_name",
+          "type": [
+            "01_character\\YouLiKe.safetensors",
+            "01_character\\animaguest_xiaowangzi.safetensors",
+            "01_character\\<TARGET_CHAR>-anima-v3final.safetensors",
+            "01_character\\<TARGET_CHAR>-anima28.safetensors",
+            "01_character\\<TARGET_CHAR>-illv3final.safetensors",
+            "01_character\\<TARGET_CHAR>-ponyxl-v1.safetensors",
+            "02_style\\2.5DRealisticV2.safetensors",
+            "02_style\\@tldhfdy_style.safetensors",
+            "02_style\\Adjust_D_ILL.safetensors",
+            "02_style\\KawaiiStyleVB.safetensors",
+            "02_style\\Midis_Defeat2[IL].safetensors",
+            "02_style\\OtherStyle_03-000003.safetensors",
+            "02_style\\USNR_STYLE_ILL_V1_lokr3-000024.safetensors",
+            "02_style\\anima-base-1-light-concepts-v31.safetensors",
+            "02_style\\anima-base-1-masterpiece-v51.safetensors",
+            "02_style\\anima-base-1-painterly-v2.safetensors",
+            "02_style\\better_d_style_pixiv7.safetensors",
+            "02_style\\miaomiaobase.safetensors",
+            "02_style\\nai画风-000004.safetensors",
+            "02_style\\style3.0.safetensors",
+            "03_clothing\\FutaTentAnimaV1.safetensors",
+            "03_clothing\\HandUnderClothesBottomAnima.safetensors",
+            "03_clothing\\HandUnderClothesSideAnima2.safetensors",
+            "03_clothing\\Tearing Clothes Off (Wardrobe) Anima.safetensors",
+            "03_clothing\\Tearing Clothes Off (Wardrobe) Illustrious.safetensors",
+            "03_clothing\\TentPitchV1.safetensors",
+            "03_clothing\\naked ribbon.safetensors",
+            "03_clothing\\naked ribbon_illustrious_V2.0.safetensors",
+            "04_concept\\FutaTentAnimaV1.safetensors",
+            "04_concept\\HandUnderClothesBottomAnima.safetensors",
+            "04_concept\\HandUnderClothesSideAnima2.safetensors",
+            "04_concept\\Pov_sex_looking_down_update-000006.safetensors",
+            "04_concept\\Sex_slave_training.safetensors",
+            "04_concept\\TBF_Anima_v1-000018.safetensors",
+            "04_concept\\Tearing Clothes Off (Wardrobe) Anima.safetensors",
+            "04_concept\\Tearing Clothes Off (Wardrobe) Illustrious.safetensors",
+            "04_concept\\TentPitchV1.safetensors",
+            "04_concept\\grabbing_shoulders_from_behind_sex_v2-1-000014.safetensors",
+            "04_concept\\gsfb_anima-step00002600.safetensors",
+            "04_concept\\gyakuebi_anima_V1.0.safetensors",
+            "04_concept\\gyakuebi_illustrious_V1.0.safetensors",
+            "04_concept\\multiple_oral_anima_anima_3265874_epoch_10.safetensors",
+            "04_concept\\multiview_oralsex.safetensors",
+            "04_concept\\naked ribbon.safetensors",
+            "04_concept\\naked ribbon_illustrious_V2.0.safetensors",
+            "04_concept\\sex_toy_transformationAnima.safetensors",
+            "04_concept\\sex_toy_transformationNmode_Illustrious-sv_fro_0.975.safetensors",
+            "04_concept\\shibari_anima_V1.0.safetensors",
+            "04_concept\\shibari_illustrious_V2.0.safetensors",
+            "04_concept\\toy-v2-b1-15.safetensors",
+            "04_concept\\toybox-xl-ill-v2.safetensors",
+            "05_pose\\HandUnderClothesBottomAnima.safetensors",
+            "05_pose\\HandUnderClothesSideAnima2.safetensors",
+            "05_pose\\Pov_sex_looking_down_update-000006.safetensors",
+            "05_pose\\arched_back_kiss_anima_anima_3263769.safetensors",
+            "05_pose\\grabbing_shoulders_from_behind_sex_v2-1-000014.safetensors",
+            "05_pose\\gsfb_anima-step00002600.safetensors",
+            "05_pose\\gyakuebi_anima_V1.0.safetensors",
+            "05_pose\\gyakuebi_illustrious_V1.0.safetensors",
+            "05_pose\\manguri_anima_V1.0.safetensors",
+            "05_pose\\manguri_illustrious_V2.1.safetensors",
+            "05_pose\\multiple_oral_anima_anima_3265874_epoch_10.safetensors",
+            "05_pose\\multiview_oralsex.safetensors",
+            "05_pose\\sex from behind_XL_illustrious_V1.0.safetensors",
+            "05_pose\\sex from behind_anima_V1.0.safetensors",
+            "05_pose\\sex_with_arch_back_kiss.safetensors",
+            "05_pose\\shibari_anima_V1.0.safetensors",
+            "05_pose\\shibari_illustrious_V2.0.safetensors",
+            "06_detail\\AddMicroDetails_Anima_v1.safetensors",
+            "06_detail\\AddMicroDetails_Illustrious_v7.safetensors",
+            "06_detail\\Adjust_D_ILL.safetensors",
+            "06_detail\\FixHands_Anima_v1.safetensors",
+            "06_detail\\anima-highres-aesthetic-boost.safetensors",
+            "06_detail\\anima_context_detailer_base10.safetensors",
+            "07_speed\\anima-turbo-lora-v0.2.safetensors",
+            "08_anima\\@tldhfdy_style.safetensors",
+            "08_anima\\AddMicroDetails_Anima_v1.safetensors",
+            "08_anima\\AnimaEditV1.safetensors",
+            "08_anima\\FutaTentAnimaV1.safetensors",
+            "08_anima\\HandUnderClothesBottomAnima.safetensors",
+            "08_anima\\HandUnderClothesSideAnima2.safetensors",
+            "08_anima\\TBF_Anima_v1-000018.safetensors",
+            "08_anima\\Tearing Clothes Off (Wardrobe) Anima.safetensors",
+            "08_anima\\YouLiKe.safetensors",
+            "08_anima\\anima-base-1-light-concepts-v31.safetensors",
+            "08_anima\\anima-base-1-masterpiece-v51.safetensors",
+            "08_anima\\anima-base-1-painterly-v2.safetensors",
+            "08_anima\\anima-turbo-lora-v0.2.safetensors",
+            "08_anima\\anima_context_detailer_base10.safetensors",
+            "08_anima\\arched_back_kiss_anima_anima_3263769.safetensors",
+            "08_anima\\gsfb_anima-step00002600.safetensors",
+            "08_anima\\gyakuebi_anima_V1.0.safetensors",
+            "08_anima\\manguri_anima_V1.0.safetensors",
+            "08_anima\\multiple_oral_anima_anima_3265874_epoch_10.safetensors",
+            "08_anima\\naked ribbon.safetensors",
+            "08_anima\\sex from behind_anima_V1.0.safetensors",
+            "08_anima\\sex_toy_transformationAnima.safetensors",
+            "08_anima\\shibari_anima_V1.0.safetensors",
+            "08_anima\\style3.0.safetensors",
+            "08_anima\\toy-v2-b1-15.safetensors",
+            "09_edit\\AnimaEditV1.safetensors",
+            "09_edit\\Extend Image (Anima Edit) v1.safetensors",
+            "2.5DRealisticV2.safetensors",
+            "98_snapshots\\v2c_e000095.safetensors",
+            "98_snapshots\\v2c_e000100.safetensors",
+            "ATRex_style-12V2Rev.safetensors",
+            "AddMicroDetails_Anima_v1.safetensors",
+            "AddMicroDetails_Illustrious_v7.safetensors",
+            "Adjust_D_ILL.safetensors",
+            "FutaTentAnimaV1.safetensors",
+            "HandUnderClothesBottomAnima.safetensors",
+            "HandUnderClothesSideAnima2.safetensors",
+            "KawaiiStyleVB.safetensors",
+            "Midis_Defeat2[IL].safetensors",
+            "OtherStyle_03-000003.safetensors",
+            "Pov_sex_looking_down_update-000006.safetensors",
+            "Sex_slave_training.safetensors",
+            "TBF_Anima_v1-000018.safetensors",
+            "Tearing Clothes Off (Wardrobe) Anima.safetensors",
+            "Tearing Clothes Off (Wardrobe) Illustrious.safetensors",
+            "TentPitchV1.safetensors",
+            "USNR_STYLE_ILL_V1_lokr3-000024.safetensors",
+            "anima28_final.safetensors",
+            "anima_ref_adapter_v2_r64.safetensors",
+            "anima_v3_000026.safetensors",
+            "anima_v3_000039.safetensors",
+            "anima_v3_final.safetensors",
+            "animaguest_skin_ep199.safetensors",
+            "animaguest_skin_ep99.safetensors",
+            "arched_back_kiss_anima_anima_3263769.safetensors",
+            "better_d_style_pixiv7.safetensors",
+            "fangdongye_style_28.safetensors",
+            "grabbing_shoulders_from_behind_sex_v2-1-000014.safetensors",
+            "gsfb_anima-step00002600.safetensors",
+            "gyakuebi_anima_V1.0.safetensors",
+            "gyakuebi_illustrious_V1.0.safetensors",
+            "illv2_final.safetensors",
+            "illv3_001000.safetensors",
+            "illv3_002000.safetensors",
+            "illv3_003000.safetensors",
+            "illv3_004000.safetensors",
+            "illv3_005000.safetensors",
+            "illv3_006000.safetensors",
+            "illv3_007000.safetensors",
+            "illv3_final.safetensors",
+            "manguri_anima_V1.0.safetensors",
+            "manguri_illustrious_V2.1.safetensors",
+            "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+            "minimax_h3_turbo_v4_step600_ema.safetensors",
+            "multiple_oral_anima_anima_3265874_epoch_10.safetensors",
+            "multiview_oralsex.safetensors",
+            "naked ribbon.safetensors",
+            "naked ribbon_illustrious_V2.0.safetensors",
+            "omurice_clean_v2.safetensors",
+            "ponyxl_v1_final.safetensors",
+            "sex from behind_XL_illustrious_V1.0.safetensors",
+            "sex from behind_anima_V1.0.safetensors",
+            "sex_toy_transformationAnima.safetensors",
+            "sex_toy_transformationNmode_Illustrious-sv_fro_0.975.safetensors",
+            "sex_with_arch_back_kiss.safetensors",
+            "shibari_anima_V1.0.safetensors",
+            "shibari_illustrious_V2.0.safetensors",
+            "snapref_v2s_pre1_fp8.safetensors",
+            "style-noobvp1-fangdongyeV2.2-000013.safetensors",
+            "stylev2_brush3_28_final.safetensors",
+            "stylev2_brush3_final.safetensors",
+            "stylev2_brush4_final.safetensors",
+            "stylev2_fangdongye_28_final.safetensors",
+            "stylev2_fartarooo_final.safetensors",
+            "stylev2_ikutsukisakito_28_final.safetensors",
+            "stylev2_min_28_final.safetensors",
+            "stylev2_min_final.safetensors",
+            "stylev4_brush4_v4_final.safetensors",
+            "stylev4_far_tarooo_v4_final.safetensors",
+            "stylev4_tiaoliang_v4_final.safetensors",
+            "taiyokun_v1.safetensors",
+            "tiaoliang_v1_step40.safetensors",
+            "toy-v2-b1-15.safetensors",
+            "toybox-xl-ill-v2.safetensors",
+            "v2final.safetensors",
+            "v3final.safetensors",
+            "wool_style_28_final.safetensors",
+            "<TARGET_CHAR>_anima28.safetensors"
+          ],
+          "link": null
+        },
+        {
+          "name": "strength_model",
+          "type": "FLOAT",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            4
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly"
+      },
+      "widgets_values": [
+        "wool_style_28_final.safetensors",
+        0.7
+      ],
+      "title": "风格档③wool 0.7"
+    },
+    {
+      "id": 8,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        440,
+        740
+      ],
+      "size": {
+        "0": 360,
+        "1": 100
+      },
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 4
+        },
+        {
+          "name": "lora_name",
+          "type": [
+            "01_character\\YouLiKe.safetensors",
+            "01_character\\animaguest_xiaowangzi.safetensors",
+            "01_character\\<TARGET_CHAR>-anima-v3final.safetensors",
+            "01_character\\<TARGET_CHAR>-anima28.safetensors",
+            "01_character\\<TARGET_CHAR>-illv3final.safetensors",
+            "01_character\\<TARGET_CHAR>-ponyxl-v1.safetensors",
+            "02_style\\2.5DRealisticV2.safetensors",
+            "02_style\\@tldhfdy_style.safetensors",
+            "02_style\\Adjust_D_ILL.safetensors",
+            "02_style\\KawaiiStyleVB.safetensors",
+            "02_style\\Midis_Defeat2[IL].safetensors",
+            "02_style\\OtherStyle_03-000003.safetensors",
+            "02_style\\USNR_STYLE_ILL_V1_lokr3-000024.safetensors",
+            "02_style\\anima-base-1-light-concepts-v31.safetensors",
+            "02_style\\anima-base-1-masterpiece-v51.safetensors",
+            "02_style\\anima-base-1-painterly-v2.safetensors",
+            "02_style\\better_d_style_pixiv7.safetensors",
+            "02_style\\miaomiaobase.safetensors",
+            "02_style\\nai画风-000004.safetensors",
+            "02_style\\style3.0.safetensors",
+            "03_clothing\\FutaTentAnimaV1.safetensors",
+            "03_clothing\\HandUnderClothesBottomAnima.safetensors",
+            "03_clothing\\HandUnderClothesSideAnima2.safetensors",
+            "03_clothing\\Tearing Clothes Off (Wardrobe) Anima.safetensors",
+            "03_clothing\\Tearing Clothes Off (Wardrobe) Illustrious.safetensors",
+            "03_clothing\\TentPitchV1.safetensors",
+            "03_clothing\\naked ribbon.safetensors",
+            "03_clothing\\naked ribbon_illustrious_V2.0.safetensors",
+            "04_concept\\FutaTentAnimaV1.safetensors",
+            "04_concept\\HandUnderClothesBottomAnima.safetensors",
+            "04_concept\\HandUnderClothesSideAnima2.safetensors",
+            "04_concept\\Pov_sex_looking_down_update-000006.safetensors",
+            "04_concept\\Sex_slave_training.safetensors",
+            "04_concept\\TBF_Anima_v1-000018.safetensors",
+            "04_concept\\Tearing Clothes Off (Wardrobe) Anima.safetensors",
+            "04_concept\\Tearing Clothes Off (Wardrobe) Illustrious.safetensors",
+            "04_concept\\TentPitchV1.safetensors",
+            "04_concept\\grabbing_shoulders_from_behind_sex_v2-1-000014.safetensors",
+            "04_concept\\gsfb_anima-step00002600.safetensors",
+            "04_concept\\gyakuebi_anima_V1.0.safetensors",
+            "04_concept\\gyakuebi_illustrious_V1.0.safetensors",
+            "04_concept\\multiple_oral_anima_anima_3265874_epoch_10.safetensors",
+            "04_concept\\multiview_oralsex.safetensors",
+            "04_concept\\naked ribbon.safetensors",
+            "04_concept\\naked ribbon_illustrious_V2.0.safetensors",
+            "04_concept\\sex_toy_transformationAnima.safetensors",
+            "04_concept\\sex_toy_transformationNmode_Illustrious-sv_fro_0.975.safetensors",
+            "04_concept\\shibari_anima_V1.0.safetensors",
+            "04_concept\\shibari_illustrious_V2.0.safetensors",
+            "04_concept\\toy-v2-b1-15.safetensors",
+            "04_concept\\toybox-xl-ill-v2.safetensors",
+            "05_pose\\HandUnderClothesBottomAnima.safetensors",
+            "05_pose\\HandUnderClothesSideAnima2.safetensors",
+            "05_pose\\Pov_sex_looking_down_update-000006.safetensors",
+            "05_pose\\arched_back_kiss_anima_anima_3263769.safetensors",
+            "05_pose\\grabbing_shoulders_from_behind_sex_v2-1-000014.safetensors",
+            "05_pose\\gsfb_anima-step00002600.safetensors",
+            "05_pose\\gyakuebi_anima_V1.0.safetensors",
+            "05_pose\\gyakuebi_illustrious_V1.0.safetensors",
+            "05_pose\\manguri_anima_V1.0.safetensors",
+            "05_pose\\manguri_illustrious_V2.1.safetensors",
+            "05_pose\\multiple_oral_anima_anima_3265874_epoch_10.safetensors",
+            "05_pose\\multiview_oralsex.safetensors",
+            "05_pose\\sex from behind_XL_illustrious_V1.0.safetensors",
+            "05_pose\\sex from behind_anima_V1.0.safetensors",
+            "05_pose\\sex_with_arch_back_kiss.safetensors",
+            "05_pose\\shibari_anima_V1.0.safetensors",
+            "05_pose\\shibari_illustrious_V2.0.safetensors",
+            "06_detail\\AddMicroDetails_Anima_v1.safetensors",
+            "06_detail\\AddMicroDetails_Illustrious_v7.safetensors",
+            "06_detail\\Adjust_D_ILL.safetensors",
+            "06_detail\\FixHands_Anima_v1.safetensors",
+            "06_detail\\anima-highres-aesthetic-boost.safetensors",
+            "06_detail\\anima_context_detailer_base10.safetensors",
+            "07_speed\\anima-turbo-lora-v0.2.safetensors",
+            "08_anima\\@tldhfdy_style.safetensors",
+            "08_anima\\AddMicroDetails_Anima_v1.safetensors",
+            "08_anima\\AnimaEditV1.safetensors",
+            "08_anima\\FutaTentAnimaV1.safetensors",
+            "08_anima\\HandUnderClothesBottomAnima.safetensors",
+            "08_anima\\HandUnderClothesSideAnima2.safetensors",
+            "08_anima\\TBF_Anima_v1-000018.safetensors",
+            "08_anima\\Tearing Clothes Off (Wardrobe) Anima.safetensors",
+            "08_anima\\YouLiKe.safetensors",
+            "08_anima\\anima-base-1-light-concepts-v31.safetensors",
+            "08_anima\\anima-base-1-masterpiece-v51.safetensors",
+            "08_anima\\anima-base-1-painterly-v2.safetensors",
+            "08_anima\\anima-turbo-lora-v0.2.safetensors",
+            "08_anima\\anima_context_detailer_base10.safetensors",
+            "08_anima\\arched_back_kiss_anima_anima_3263769.safetensors",
+            "08_anima\\gsfb_anima-step00002600.safetensors",
+            "08_anima\\gyakuebi_anima_V1.0.safetensors",
+            "08_anima\\manguri_anima_V1.0.safetensors",
+            "08_anima\\multiple_oral_anima_anima_3265874_epoch_10.safetensors",
+            "08_anima\\naked ribbon.safetensors",
+            "08_anima\\sex from behind_anima_V1.0.safetensors",
+            "08_anima\\sex_toy_transformationAnima.safetensors",
+            "08_anima\\shibari_anima_V1.0.safetensors",
+            "08_anima\\style3.0.safetensors",
+            "08_anima\\toy-v2-b1-15.safetensors",
+            "09_edit\\AnimaEditV1.safetensors",
+            "09_edit\\Extend Image (Anima Edit) v1.safetensors",
+            "2.5DRealisticV2.safetensors",
+            "98_snapshots\\v2c_e000095.safetensors",
+            "98_snapshots\\v2c_e000100.safetensors",
+            "ATRex_style-12V2Rev.safetensors",
+            "AddMicroDetails_Anima_v1.safetensors",
+            "AddMicroDetails_Illustrious_v7.safetensors",
+            "Adjust_D_ILL.safetensors",
+            "FutaTentAnimaV1.safetensors",
+            "HandUnderClothesBottomAnima.safetensors",
+            "HandUnderClothesSideAnima2.safetensors",
+            "KawaiiStyleVB.safetensors",
+            "Midis_Defeat2[IL].safetensors",
+            "OtherStyle_03-000003.safetensors",
+            "Pov_sex_looking_down_update-000006.safetensors",
+            "Sex_slave_training.safetensors",
+            "TBF_Anima_v1-000018.safetensors",
+            "Tearing Clothes Off (Wardrobe) Anima.safetensors",
+            "Tearing Clothes Off (Wardrobe) Illustrious.safetensors",
+            "TentPitchV1.safetensors",
+            "USNR_STYLE_ILL_V1_lokr3-000024.safetensors",
+            "anima28_final.safetensors",
+            "anima_ref_adapter_v2_r64.safetensors",
+            "anima_v3_000026.safetensors",
+            "anima_v3_000039.safetensors",
+            "anima_v3_final.safetensors",
+            "animaguest_skin_ep199.safetensors",
+            "animaguest_skin_ep99.safetensors",
+            "arched_back_kiss_anima_anima_3263769.safetensors",
+            "better_d_style_pixiv7.safetensors",
+            "fangdongye_style_28.safetensors",
+            "grabbing_shoulders_from_behind_sex_v2-1-000014.safetensors",
+            "gsfb_anima-step00002600.safetensors",
+            "gyakuebi_anima_V1.0.safetensors",
+            "gyakuebi_illustrious_V1.0.safetensors",
+            "illv2_final.safetensors",
+            "illv3_001000.safetensors",
+            "illv3_002000.safetensors",
+            "illv3_003000.safetensors",
+            "illv3_004000.safetensors",
+            "illv3_005000.safetensors",
+            "illv3_006000.safetensors",
+            "illv3_007000.safetensors",
+            "illv3_final.safetensors",
+            "manguri_anima_V1.0.safetensors",
+            "manguri_illustrious_V2.1.safetensors",
+            "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+            "minimax_h3_turbo_v4_step600_ema.safetensors",
+            "multiple_oral_anima_anima_3265874_epoch_10.safetensors",
+            "multiview_oralsex.safetensors",
+            "naked ribbon.safetensors",
+            "naked ribbon_illustrious_V2.0.safetensors",
+            "omurice_clean_v2.safetensors",
+            "ponyxl_v1_final.safetensors",
+            "sex from behind_XL_illustrious_V1.0.safetensors",
+            "sex from behind_anima_V1.0.safetensors",
+            "sex_toy_transformationAnima.safetensors",
+            "sex_toy_transformationNmode_Illustrious-sv_fro_0.975.safetensors",
+            "sex_with_arch_back_kiss.safetensors",
+            "shibari_anima_V1.0.safetensors",
+            "shibari_illustrious_V2.0.safetensors",
+            "snapref_v2s_pre1_fp8.safetensors",
+            "style-noobvp1-fangdongyeV2.2-000013.safetensors",
+            "stylev2_brush3_28_final.safetensors",
+            "stylev2_brush3_final.safetensors",
+            "stylev2_brush4_final.safetensors",
+            "stylev2_fangdongye_28_final.safetensors",
+            "stylev2_fartarooo_final.safetensors",
+            "stylev2_ikutsukisakito_28_final.safetensors",
+            "stylev2_min_28_final.safetensors",
+            "stylev2_min_final.safetensors",
+            "stylev4_brush4_v4_final.safetensors",
+            "stylev4_far_tarooo_v4_final.safetensors",
+            "stylev4_tiaoliang_v4_final.safetensors",
+            "taiyokun_v1.safetensors",
+            "tiaoliang_v1_step40.safetensors",
+            "toy-v2-b1-15.safetensors",
+            "toybox-xl-ill-v2.safetensors",
+            "v2final.safetensors",
+            "v3final.safetensors",
+            "wool_style_28_final.safetensors",
+            "<TARGET_CHAR>_anima28.safetensors"
+          ],
+          "link": null
+        },
+        {
+          "name": "strength_model",
+          "type": "FLOAT",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            7
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly"
+      },
+      "widgets_values": [
+        "02_style\\anima-base-1-masterpiece-v51.safetensors",
+        0.5
+      ],
+      "title": "风格档④masterpiece 0.5"
+    },
+    {
+      "id": 9,
+      "type": "CLIPTextEncode",
+      "pos": [
+        1270,
+        320
+      ],
+      "size": {
+        "0": 400,
+        "1": 320
+      },
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            8
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "masterpiece, best quality, score_7, safe, newest, 1boy, solo, child, full body, simple background, white background, slight high angle, short fluffy white hair, white cat ears, golden halo, golden yellow-green eyes, ahoge, light blush, black and white split zip hoodie, black drawstrings, plain black hoodie lining, silver zipper, white collared shirt, small round gold pendant on a black cord at his chest, black cargo shorts, mismatched socks, left leg in a white ribbed over-the-knee sock with folded ribbed cuff, right foot completely bare with bare toes, sitting asymmetrically on floor, one knee pulled up high, foot resting on tiptoe, tilting head, right hand adjusting collar, left hand resting on floor, mischievous grin, fang, clean lineart, cel shading, crisp cast shadow on floor, visible fabric creases, floating yellow sparkles, sweatdrop, Bold black and white fabric creates a sharp graphic silhouette against the clean white background with a soft cast shadow grounding his pose. Raised knee asymmetry and tiny floating sparkles keep the negative space energetic and balanced."
+      ],
+      "title": "正向提示词（改这里）",
+      "color": "#2f6f3f",
+      "bgcolor": "#2f6f3f"
+    },
+    {
+      "id": 10,
+      "type": "CLIPTextEncode",
+      "pos": [
+        1270,
+        700
+      ],
+      "size": {
+        "0": 400,
+        "1": 260
+      },
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 6
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            9
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "worst quality, low quality, score_1, score_2, score_3, blurry, jpeg artifacts, text, watermark, username, signature, female, bad anatomy, bad hands, extra digits, deformed face, extra fingers, fused fingers, artist name, flat lighting, generic background, centered composition, boring composition, lifeless expression, empty eyes, stiff pose, shoes, sneakers, footwear, boots, red drawstring, red hoodie lining, maroon hoodie, sock merging with skin, no sock edge, sock fading into skin, leg continuing into sock, both feet in socks, socks on both feet, two white socks, pair of socks, (text:1.3), (watermark:1.3), (signature:1.4), (artist name:1.3), (date:1.4), (timestamp:1.4), english text, logo, patreon username, web address"
+      ],
+      "title": "负向（房规 + 脚部专项）"
+    },
+    {
+      "id": 11,
+      "type": "EmptyLatentImage",
+      "pos": [
+        1690,
+        320
+      ],
+      "size": {
+        "0": 330,
+        "1": 110
+      },
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "batch_size",
+          "type": "INT",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            10
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EmptyLatentImage"
+      },
+      "widgets_values": [
+        1088,
+        1904,
+        1
+      ],
+      "title": "画幅 1088×1904"
+    },
+    {
+      "id": 12,
+      "type": "KSampler",
+      "pos": [
+        1690,
+        500
+      ],
+      "size": {
+        "0": 330,
+        "1": 260
+      },
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 16
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "steps",
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "cfg",
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "sampler_name",
+          "type": [
+            "euler",
+            "euler_cfg_pp",
+            "euler_ancestral",
+            "euler_ancestral_cfg_pp",
+            "heun",
+            "heunpp2",
+            "exp_heun_2_x0",
+            "exp_heun_2_x0_sde",
+            "dpm_2",
+            "dpm_2_ancestral",
+            "lms",
+            "dpm_fast",
+            "dpm_adaptive",
+            "dpmpp_2s_ancestral",
+            "dpmpp_2s_ancestral_cfg_pp",
+            "dpmpp_sde",
+            "dpmpp_sde_gpu",
+            "dpmpp_2m",
+            "dpmpp_2m_cfg_pp",
+            "dpmpp_2m_sde",
+            "dpmpp_2m_sde_gpu",
+            "dpmpp_2m_sde_heun",
+            "dpmpp_2m_sde_heun_gpu",
+            "dpmpp_3m_sde",
+            "dpmpp_3m_sde_gpu",
+            "ddpm",
+            "lcm",
+            "ipndm",
+            "ipndm_v",
+            "deis",
+            "cfgpp_ud10_ab",
+            "res_multistep",
+            "res_multistep_cfg_pp",
+            "res_multistep_ancestral",
+            "res_multistep_ancestral_cfg_pp",
+            "gradient_estimation",
+            "gradient_estimation_cfg_pp",
+            "er_sde",
+            "seeds_2",
+            "seeds_3",
+            "sa_solver",
+            "sa_solver_pece",
+            "ddim",
+            "uni_pc",
+            "uni_pc_bh2"
+          ],
+          "link": null
+        },
+        {
+          "name": "scheduler",
+          "type": [
+            "simple",
+            "sgm_uniform",
+            "karras",
+            "exponential",
+            "ddim_uniform",
+            "beta",
+            "normal",
+            "linear_quadratic",
+            "kl_optimal"
+          ],
+          "link": null
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 8
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 9
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 10
+        },
+        {
+          "name": "denoise",
+          "type": "FLOAT",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            11
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        7,
+        "fixed",
+        30,
+        4.0,
+        "dpmpp_2m_sde_gpu",
+        "simple",
+        1.0
+      ],
+      "title": "主采样器"
+    },
+    {
+      "id": 13,
+      "type": "VAEDecode",
+      "pos": [
+        2090,
+        500
+      ],
+      "size": {
+        "0": 300,
+        "1": 70
+      },
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 11
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 12
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            13
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": [],
+      "title": "解码"
+    },
+    {
+      "id": 14,
+      "type": "SaveImage",
+      "pos": [
+        2090,
+        640
+      ],
+      "size": {
+        "0": 300,
+        "1": 110
+      },
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 13
+        },
+        {
+          "name": "filename_prefix",
+          "type": "STRING",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "renwu/迁移成品"
+      ],
+      "title": "保存"
+    },
+    {
+      "id": 15,
+      "type": "SnapRefSimple",
+      "title": "身份通道（2张参考图）",
+      "pos": [
+        850,
+        320
+      ],
+      "size": {
+        "0": 370,
+        "1": 460
+      },
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 5
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 14
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 15
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            16
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SnapRefSimple"
+      },
+      "widgets_values": [
+        "snapref_v2s_pre1_fp8.safetensors",
+        "ref_sit1.png",
+        "Character",
+        1.0,
+        1.0,
+        "r2_collar_pendant.png",
+        0.8,
+        "none",
+        1.0,
+        "none",
+        1.0,
+        "none",
+        1.0,
+        "none",
+        1.0,
+        "none",
+        1.0,
+        "none",
+        1.0,
+        ""
+      ]
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      0,
+      5,
+      0,
+      "MODEL"
+    ],
+    [
+      2,
+      5,
+      0,
+      6,
+      0,
+      "MODEL"
+    ],
+    [
+      3,
+      6,
+      0,
+      7,
+      0,
+      "MODEL"
+    ],
+    [
+      4,
+      7,
+      0,
+      8,
+      0,
+      "MODEL"
+    ],
+    [
+      5,
+      3,
+      0,
+      15,
+      0,
+      "CLIP"
+    ],
+    [
+      6,
+      3,
+      0,
+      10,
+      0,
+      "CLIP"
+    ],
+    [
+      7,
+      8,
+      0,
+      12,
+      0,
+      "MODEL"
+    ],
+    [
+      8,
+      9,
+      0,
+      12,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      9,
+      10,
+      0,
+      12,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      10,
+      11,
+      0,
+      12,
+      0,
+      "LATENT"
+    ],
+    [
+      11,
+      12,
+      0,
+      13,
+      0,
+      "LATENT"
+    ],
+    [
+      12,
+      4,
+      0,
+      13,
+      0,
+      "VAE"
+    ],
+    [
+      13,
+      13,
+      0,
+      14,
+      0,
+      "IMAGE"
+    ],
+    [
+      14,
+      3,
+      0,
+      15,
+      1,
+      "CLIP"
+    ],
+    [
+      15,
+      4,
+      0,
+      15,
+      2,
+      "VAE"
+    ],
+    [
+      16,
+      15,
+      0,
+      12,
+      0,
+      "MODEL"
+    ]
+  ],
+  "groups": [
+    {
+      "title": "① 从零源模型与画风档（总 3.3）",
+      "bounding": [
+        20,
+        280,
+        800,
+        580
+      ],
+      "color": "#3f5159",
+      "font_size": 22,
+      "flags": {}
+    },
+    {
+      "title": "★ 身份通道（SnapRefSimple）",
+      "bounding": [
+        830,
+        280,
+        410,
+        580
+      ],
+      "color": "#3f4a7f",
+      "font_size": 22,
+      "flags": {}
+    },
+    {
+      "title": "② 提示词（只改这里）",
+      "bounding": [
+        1250,
+        280,
+        440,
+        700
+      ],
+      "color": "#2f6f3f",
+      "font_size": 22,
+      "flags": {}
+    },
+    {
+      "title": "③ 采样",
+      "bounding": [
+        1670,
+        280,
+        370,
+        500
+      ],
+      "color": "#5a4a2f",
+      "font_size": 22,
+      "flags": {}
+    },
+    {
+      "title": "④ 输出",
+      "bounding": [
+        2070,
+        460,
+        340,
+        320
+      ],
+      "color": "#4a2f5a",
+      "font_size": 22,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}

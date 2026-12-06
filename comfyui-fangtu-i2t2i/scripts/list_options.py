@@ -9,7 +9,7 @@ illv3final 是 SDXL 架构不是 Anima）。只有 block 编号是事实。
 用法:
     python list_options.py              # 底模 + 角色档 + 风格档（日常够用）
     python list_options.py --all        # 连 03~05 其他类一起列出
-    python list_options.py --card "01_character/yixiaoshang-anima-v3final.safetensors" \
+    python list_options.py --card "01_character/<TARGET_CHAR>-anima-v3final.safetensors" \
                             "Anima-2.9B-preview-v1.safetensors"
                                         # 抽看说明牌：触发词/强度/配对底模/写法/采样/红线
     python list_options.py --json       # 机器可读

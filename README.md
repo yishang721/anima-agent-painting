@@ -13,6 +13,8 @@
 
 > 这套技能**不是一键安装包**。它交付的是方法论和脚本，需要你自备 ComfyUI、底模、LoRA 并配置路径。如果你只想快速出图，用现成的 WebUI 或在线服务更合适。
 
+> **只想自己写提示词、不装整套技能？** 直接看 [`workflows/`](./workflows/README.md)：五张现成 ComfyUI 工作流 JSON + 一份空白启动脚本模板，拖进 ComfyUI 填自己的路径就能用。查词可用 [法典图鉴 · NovelAI 提示词](https://novelai.quicktagcloud.com)（[源码 AgIzT/NovelAI-Tag](https://github.com/AgIzT/NovelAI-Tag)，外链推荐、未打包）。
+
 ---
 
 ## 先读懂这些概念（给第一次接触的人）
@@ -189,6 +191,7 @@
 | Agent 运行时 | 读取并执行 SKILL.md | WorkBuddy / Claude Code 等支持 Skill 的 Agent |
 | Anima 提示词中文说明 | 提示词规则背景知识 | 第三方翻译件，未打包，见 [THIRD_PARTY.md](./THIRD_PARTY.md) |
 | NovelAI 魔导书 | tag 查词确认 | 第三方开源项目，未打包，见 [THIRD_PARTY.md](./THIRD_PARTY.md) |
+| 法典图鉴 · NovelAI 提示词 | 画师/画风/tag 在线查词 | 外链推荐（[站点](https://novelai.quicktagcloud.com) · [仓库](https://github.com/AgIzT/NovelAI-Tag)），未打包，见 [THIRD_PARTY.md](./THIRD_PARTY.md) |
 
 > 两份第三方知识文件的来源、用途与自备方法见 [THIRD_PARTY.md](./THIRD_PARTY.md)。它们是增强项而非必需——技能自带的方言文档与词典已覆盖核心规则。
 

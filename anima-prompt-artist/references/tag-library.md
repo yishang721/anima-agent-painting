@@ -181,7 +181,7 @@ lifeless expression, empty eyes, stiff pose
 - 不要靠负面拉远镜头；本机实测会把人物放大、切脚。
 - 不要全量堆 `awkward hands` / `cropped head` / `lowres` / `out of focus` / `messy lineart` / `muddy colors`；本机实测会引发穿模和耳朵异形。
 
-## 11. v3 词库分类速查
+## 11. v3 词库分类速查、复合动作短句与互斥表
 
 | 分类 id | 中文 | 条数 |
 |---|---|---|
@@ -201,15 +201,37 @@ lifeless expression, empty eyes, stiff pose
 | `environment` | 场景 | 149 |
 | `weather` | 天气 | 66 |
 | `props` | 道具 | 167 |
+| `extra` | 服饰与道具（补充） | 59 |
+| `text` | 复合自然语言动作短句 | 130 |
 | `negative` | 负面 | 134 |
 
-> 条数为原库统计，去重后约 2467 条；另有成人分类（`nsfw_*`）与 507 角色、26 预设。默认 SFW，只在项目负责人明确要求时取用。
+> 去重前含 NSFW 合计 2,687 条（32 类）；另有 507 角色与 26 个场景预设骨架（`lookup_tag.py --preset <关键词>` 可查）。默认 SFW，只在明确要求时启用 `nsfw_*`。
+
+### 11.1 从 `v3 [text]` 精选的即用动作/神态/手部关系短句（Qwen3 直读效果极佳）
+
+| 类别 | 高复用英文短句（直接放 `nltags` 或替换占位关系句） |
+|---|---|
+| **手部与重心** | `one hand resting on own cheek tilting head` / `one hand adjusting the brim of a hat` / `one hand tugging at own sleeve nervously` / `fingers curled into a loose fist near the chin` / `hand holding a strand of hair near the face` / `standing with weight shifted onto one leg` / `leaning back against a wall with one knee bent` |
+| **坐姿与落地** | `sitting on the edge of a windowsill swinging legs` / `hugging own knees while sitting` / `resting chin on both hands at a desk` / `crouching down with hands on knees` / `kneeling on one knee while looking up` / `turning head over shoulder to look back` |
+| **神态微表情** | `smiling gently with eyes slightly closed` / `pouting with puffed out cheeks` / `blushing furiously while looking away` / `shoulders relaxed and posture completely at ease` / `hand shading eyes while looking into the distance` |
+
+### 11.2 v3 内置 8 组硬互斥规则（交付前必扫）
+
+| 正向词 A | 互斥词 B | 处理建议 |
+|---|---|---|
+| `1girl` | `1boy` / `2boys` | 单人按性别只留一个；多人写 `1girl, 1boy` 并用句式分别绑外观 |
+| `solo` | `multiple girls` / `2girls` | 多人场景删 `solo` |
+| `closed eyes` | `looking at viewer` | 闭眼同时要朝向观者改 `facing viewer` |
+| `day` | `night` | 昼夜词勿混（夜晚场景同时删 `blue sky`） |
+| `indoors` | `outdoors` | 窗边/门廊场景选主所在空间 |
+| `summer` | `winter` | 季节错位仅在明确穿反季衣物时写进散文说明 |
+| `full body` | `close-up` | 景别词全串只留一个 |
 
 ## 12. 查词命令
 
 ```powershell
-$PY = "<DRAW_ROOT>\sd-webui-aki\anima-stack\lora-scripts-v1.12.0\venv\Scripts\python.exe"
-$SKILL = "<SKILLS_DIR>\anima-prompt-artist"
+$PY = "<PYTHON_EXE>"
+$SKILL = "<DRAW_ROOT>\sd-webui-aki\Opensource\anima-prompt-artist"
 
 & $PY "$SKILL\scripts\lookup_tag.py" --query "white hair" --query "cat ears"
 & $PY "$SKILL\scripts\lookup_tag.py" --query "sitting" --group pose --limit 12

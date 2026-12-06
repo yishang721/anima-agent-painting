@@ -102,7 +102,7 @@ def apply_config(wf, task, allow_template_config=False):
                 "任务 JSON 缺 " + " / ".join(missing) + "。\n"
                 "  底模与角色档必须显式指定——本线禁止默认底模（默认 40 层曾导致错配静默失效）。\n"
                 "  例：\"base_model\": \"Anima-2.9B-preview-v1.safetensors\",\n"
-                "      \"character_lora\": \"01_character/yixiaoshang-anima-v3final.safetensors\"\n"
+                "      \"character_lora\": \"01_character/<TARGET_CHAR>-anima-v3final.safetensors\"\n"
                 "  确实要沿用模板里的配置，加 --allow-template-config。")
         print("[WARN] 未指定 " + "/".join(missing) + "，沿用模板配置（不推荐）", file=sys.stderr)
         return wf
