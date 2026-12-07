@@ -36,7 +36,7 @@ agent_created: true
 |---|---|---|
 | 画什么与路线 | 纯 t2i / t2i+LLLite / i2i / 角色迁移 | 没有结构参考不硬写复杂透视 |
 | 底模与角色档 | 28L(`anima_baseV10`/`waiANIMA_v10Base10`) vs 40L(`Anima-2.9B`) | 层数必须与 LoRA 严格同层；角色档只按 `*.txt` 说明牌填触发词 |
-| 画风 | F 融合（默认 `fang 1.1+tiaoliang 1.1+wool 0.8+mp 0.5=3.5`） / 单一档 / 纯 `@画师` 串 | 4 层画风栈与重型 `@画师` 串勿叠 |
+| 画风 | F 融合（以 `references/recipe-cards.md` 现行卡为准） / 单一档 / 纯 `@画师` 串 | 4 层画风栈与重型 `@画师` 串勿叠 |
 | 画幅与读图 | `1088×1904` / `768×1344` / `832×1216`；读图允许否 | 40L 禁 `1024²`；默认不读图 |
 
 ## 2. 情境因果与构图（先瞬间、再骨架）
@@ -49,15 +49,16 @@ agent_created: true
 
 1. **三层结构（只出一条逗号+散文混合串）**：
    - `前缀`：`masterpiece, best quality, score_7, safe, newest,`
-   - `身份锚 + 硬标签`：人数 → `<TARGET_CHAR>`/外貌四件套 → 四件套服装 → **(加权镜头机位)** → 环境光影（词表 `CONFIRMED` 才进硬标签）。
-   - `自然语言 nltags`：1~3 句带主语的因果与关系句（`MISSING` 词一律写进这里）。
+   - `身份锚 + 硬标签`：人数 → 外貌识别点（仅在挂角色 LoRA 时按 `.txt` 补触发词，无角色档不写） → 服饰 → **(加权镜头机位)** → 环境光影（词表 `CONFIRMED` 才进硬标签）。
+   - `自然语言 nltags`：1~3 句带主语的因果与关系句（动作关系优先从 `tag-library.md` §11.1 取 v3 复合稳句再补锚点，`MISSING` 词一律写进这里）。
+   - **不对称服饰硬锁**：对拼色服饰（如右白左黑卫衣）与精细捏持物，必须在 `nltags` 显式写死左右袖分色与拇指指尖接触关系。
 2. **加权锁镜（NAI 法典 + `<DELIVERY_DIR>` 62 张零加权复盘定档）**：
    - 复杂或长角色段容易挤掉机位词 → 对景别和角度显式加权：**`(cowboy shot, from below:1.2)`** / **`(medium shot, three-quarter view:1.2)`**。
-   - 全串 ≤3 个加权词，强度 **1.2–1.6**（Stubborn 特征可到 `1.8–2.0`），总权重加和勿超 `2.5`。
+   - **顽固特征提权**（`BV15Rpm6nEve` + 法典）：Anima 对权重较迟钝，难控特征（赤脚/单色袖/核心道具）可试 **`1.3–1.8`**（最多 2.0）。全串 ≤3 个加权词，总权重加和勿超 `2.5`。
 3. **跨图防单调与法典迁移**：
    - ≥3 张批内按 `character-variation.md` 轮换发色、视角与景别。
    - 抄 NovelAI 法典必改四处：`artist:`→`@`、下划线→空格、`()`→`\(\)`、`{}`/`w::`→`(词:权重)`（挂本地 4 画风 LoRA 时直接删掉法典画师名）。见 `references/novelai-codex-adaptation.md`。
-4. **负向底线**：固定用 `references/negative-library.md` 现行防人机精简版（全身加脚部专项；**禁用 `awkward hands` / `cropped head` / `lowres` / `out of focus` 全量堆砌防袜子穿模**）。Turbo `CFG=1` 下负面失效，改为正面写死对立面。
+4. **负向底线**：固定用 `references/negative-library.md` 现行默认串（已内置 `six fingers, deformed hand` 护手词；全身加脚部专项；**禁用 `awkward hands` / `cropped head` / `lowres` / `out of focus` 全量堆砌防袜子穿模**）。Turbo `CFG=1` 下负面失效，改为正面写死对立面。
 
 ## 4. 查词工具与 8G 执行路线
 
@@ -74,6 +75,6 @@ $SKILL = "<SKILLS_DIR>\anima-prompt-artist"
 
 ## 5. 自检红线与交付
 
-- 提交前过 `references/from-zero-checklist.md`（20 条）与 G9–G16 QA 九关（手足 2–4 倍核验、无多手多脚与无中生有物品）。
-- 一次只改一个变量返修（构图/姿势问题先换 seed 或加支点，不盲堆负面）。
+- 提交前过 `references/from-zero-checklist.md`（20 条）与 G9–G16 QA 九关（手足 2–4 倍核验、双臂任务加 `both arms visible`、水体/玻璃防混染与鬼影、无多余物体）。
+- **先多抽、后锁 seed 单改**：复杂手足或新场景先出 2–4 个随机 seed 筛构图拓扑，满意构图后再**锁该 seed 每次只改一个变量**返修（不靠 1 seed 盲赌或盲堆负面）。
 - 交付至 `<DELIVERY_DIR>\<YYMMDD>\` 并**默认生成白盒对照清单**（含参数、提示词与每批 `recipe-cards.md` 卡 id）。

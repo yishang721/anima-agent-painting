@@ -112,8 +112,8 @@ highres, absurdres, year 2025
 | `<TARGET_CHAR>-anima28` | 28 | 0.5–0.85 | OC 角色档（连字符，不是下划线） |
 | `01_character\<TARGET_CHAR>-anima-v3final` | 40 | 按卡 | 40L 角色档 |
 
-- **纯画风三档 F**：**fangdongye 1.1 / tiaoliang 0.9 / wool 0.6** + masterpiece 0.5，总 3.1；只在角色档关 0 时用。
-  （2026-12-02 项目规范：**fangdongye 降 1.1、wool 降 0.6**；权重在持续试验，以 experiments.py 现值为准；主档沿革 tiaoliang→far→brush3→fangdongye。）
+- **纯画风三档 F（历史 261202 试验口径，3.1）**：**fangdongye 1.1 / tiaoliang 0.9 / wool 0.6** + masterpiece 0.5，总 3.1；只在角色档关 0 时用。
+  （现行默认与 `261207` 新档位统一以 **`references/recipe-cards.md`** 为唯一真源；主档沿革 tiaoliang→far→brush3→fangdongye。）
 - **角色 + 风格**：总权重 ≤2.0；角色 0.5–0.85，风格 ≤1.3；不要混用 F 的 3.3。
 - 每个档的触发词、强度、配套底模以同目录 `<模型>.txt` 说明牌为准；不许自己编。
 

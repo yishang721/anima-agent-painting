@@ -9,6 +9,8 @@
 | 配方 id | 档位与强度 | 总权重 | 状态 |
 |---|---|---|---|
 | **F-261204-定档**（现行） | `stylev2_fangdongye_28_final` @**1.1** ＋ `stylev4_tiaoliang_v4_final` @**1.1** ＋ `wool_style_28_final` @**0.8** ＋ `02_style\anima-base-1-masterpiece-v51` @0.5 | **3.5** | **现行（项目负责人 2026-12-04 定，仿图与从零共用）** |
+| F-261207-Batch1（SnapRef 点名） | `stylev2_fangdongye_28_final` @1.25（或 1.2）＋ `stylev4_tiaoliang_v4_final` @0.95（或 0.9）＋ `stylev4_far_tarooo_v4_final` @0.8（或 `wool@0.9`/`far@0.9`）＋ `02_style\anima-base-1-masterpiece-v51` @0.5 | **3.5–3.6** | 261207 SnapRef 拼图批实跑（防冻液+tiaoliang+far 为项目方当晚定选方向） |
+| F-261207-Batch2（7 张批） | `stylev2_fangdongye_28_final` @**1.15** ＋ `stylev4_tiaoliang_v4_final` @**1.05** ＋ `stylev4_far_tarooo_v4_final` @**0.85** ＋ `02_style\anima-base-1-masterpiece-v51` @0.5 | **3.55** | 261207 第 2 批 7 张指定配比 |
 | F-B-主fang（代码默认值） | `stylev2_fangdongye_28_final` @**1.1** ＋ `stylev4_tiaoliang_v4_final` @**0.9** ＋ `wool_style_28_final` @**0.6** ＋ `02_style\anima-base-1-masterpiece-v51` @0.5 | **3.1** | 261204 被定档取代（当日实测 12 张无一进成品） |
 | F-A-主iku（并行对照档） | `stylev2_ikutsukisakito_28_final` @1.4 ＋ `stylev2_fangdongye_28_final` @0.8 ＋ `stylev4_tiaoliang_v4_final` @0.8 ＋ `02_style\anima-base-1-masterpiece-v51` @0.5 | **3.5** | 对照用，未降档；用时须与定档同批对照 |
 

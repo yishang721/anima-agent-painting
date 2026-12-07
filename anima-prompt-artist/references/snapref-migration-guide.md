@@ -10,14 +10,13 @@
 ### 14.0 先认清一件事：这不是 LoRA 问题，是「源」问题
 
 **角色 LoRA + 画风 LoRA 叠在一起必然打架** —— 但那个结论是在**错的源**上测出来的。
-换成「从零创作工作流」那个源之后（主档 tiaoliang@1.4 + far@0.7 + wool@0.7 + masterpiece@0.5，
+换成「从零创作工作流」那个历史基线源之后（`261129` 基线：tiaoliang@1.4 + far@0.7 + wool@0.7 + masterpiece@0.5，
 总 3.3；画幅 1088×1904；30 步 CFG 4.0；`dpmpp_2m_sde_gpu` / simple），
 **同样的角色 LoRA 会把背景染成高饱和蓝金云、笔锋变硬**；而**不挂角色 LoRA** 时画面 100% 是源的画法。
 
-→ **出图前先确认源**：源必须是「从零」创作工作流的真实成品，不是自己重写的配方。
-真源文件：`<DELIVERY_DIR>\261129\从零_workflows_261129.json`（每张成品一份完整工作流）
-+ `从零创作成品清单_261129.txt`（人读版：LoRA 栈 / 画幅 / 采样 / POS / NEG）。
-**照抄成品，不要照抄记忆。**
+→ **出图前先确认源**：可使用已验证的「从零」成品真源（`<DELIVERY_DIR>\261129\从零_workflows_261129.json` ＋ `从零创作成品清单_261129.txt`），
+或直接套用现行主线模板（`workflows\人物迁移_多特写拼图_SnapRefStitch.json` / `人物迁移_双参考_SnapRefSimple.json`）并按 `references/recipe-cards.md` 现行画风卡填权重。
+**照抄已验证工作流与配置卡，不要照抄记忆。**
 
 ### 14.1 「扮演」是目标，不是缺陷
 
@@ -68,7 +67,7 @@
 
 ### 14.5 交付前自检
 
-- [ ] 源是从零成品的**真工作流**（照抄 json，不是照抄记忆）
+- [ ] 源是已验证工作流（历史 `261129` 成品 JSON 或现行 `SnapRefStitch`/`SnapRefSimple` 模板 ＋ `recipe-cards.md` 现行卡）
 - [ ] 角色段 ≤ 25 词，机位词还在生效？
 - [ ] 颜色写死了吗（挂坠 / 内耳 / 瞳色 / 抽绳 / 内衬 / 拉链 / 花纹）？
 - [ ] 未约束小件的颜色（抽绳/内衬/拉链/袜口）写死并加了对应负向吗？（描述袜口禁用 `clear`，否则会画成透明脚环）
@@ -161,4 +160,16 @@
 - **写死袜口/单脚脱袜**：一律用 `left leg in a white ribbed over-the-knee sock with folded ribbed cuff, right foot completely bare with bare toes` + 负向 `both feet in socks, socks on both feet, two white socks, pair of socks`；禁用 `clear`（必出透明塑料脚环）。
 - **写死未约束小件**：抽绳、连帽内衬、拉链（`black drawstrings, plain black hoodie lining, silver zipper`）与负向（`red drawstring, red hoodie lining, maroon hoodie`）成对出现，防止画风 LoRA 把未约束部位染红。
 - **跨场景一致性模板**：用统一精简外貌服装串 `OC_SCENE_LOOK`，搭配对应从零场景的「同姿态参考图 + 领口特写」与场景自身光照描述，避免写多余人物设定破坏光影氛围。
+
+### 14.9 拼图选图与鞋袜/挂坠双锁（261207 实测增补）
+
+1. **禁止将横向三人三视图整张塞进 `stitch`**：`1536×1024` 横排三视草稿缩进 `1.0 MP` 拼图后单人有效像素严重稀释，实测导致头顶光环丢失、瓷领与挂坠退化；主参考（`image_1`）必须使用**单人高分辨率图**（如 `r1_idphoto.png` 或单人同姿态全身图）。
+2. **服饰与胸口硬件首选纯无脸硬件特写**：拿训练集无脸硬件特写（`chest_hardware_closeup.png`，对应角色实拍参考图）作 `image_2`，并在 `nltags` 末尾写死双锁句：`a black-and-gold medallion pendant on a black cord hangs at his chest, only his white shirt collar has a blue-and-white porcelain pattern while the rest of his clothes are plain`；只写 `small round gold pendant` 会退化成素金圆牌，不写瓷领范围句则拼图容易丢瓷领。
+3. **鞋袜分流与按景别舍弃**：
+   - **脱鞋赤脚场景**（如溪边踩水、木廊竹席）：`image_3` 选不含鞋的特写（`r5_thigh_garter.png` 等），正文只写 `barefoot` 并舍弃袜词，负向加 `shoes, sneakers, footwear, boots, socks, knee socks, over-the-knee socks` 与脚部专项词。
+   - **`cowboy shot` / `upper body` 场景**：正文直接舍弃下装或鞋袜词，杜绝裁脚边界冲突与无关先验渗出。
+   - **户外跑跳/秋千场景**：`image_3` 配 `r8_socks_shoes.png`，正文写 `white socks, sneakers`，负向不压鞋。
+4. **手持容器与画面顶边安全距**：需要倒水/持壶的构图，水壶不得举到接近画幅顶边的位置，否则把手易与顶棚框架黏连出向上延伸的吊带；描述须锁定「单一后把手 + 壶嘴朝向目标盆土」。
+5. **夜景水体与玻璃双臂防混染**：夜景水景禁止 `night`＋`blue sky`＋`reflection` 与游鱼直接同写（易让鱼飘进夜空），须用干燥地面/木摊墙/木盆硬隔离水体位置并在负向屏蔽飘浮；玻璃/水面交互若已派双臂任务，须加 `both arms visible` 并慎用 `reflection` 防三臂鬼影。
+6. **不对称袖色与捏持指姿拆解**：对分体拼色服饰（如右白左黑卫衣），必须在 `nltags` 显式写死左右归属（`white on his right half and sleeve and black on his left half and sleeve`）；捏持小道具（纸飞机/花茎）必须拆解「支撑手着落点 ＋ 拇指与指尖夹持位置」，否则易出握拳畸形或袖色串色。
 

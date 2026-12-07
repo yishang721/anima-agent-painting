@@ -36,7 +36,7 @@ if not "%COMFY_NO_PROXY%"=="1" (
 echo ============================================
 echo   AI Image Generation - ComfyUI
 echo   URL: http://127.0.0.1:8188
-echo   Pick a workflow: ComfyUI left panel > Workflows (anima/sdxl yixiaoshang, linked 2026-09-22)
+echo   Pick a workflow: ComfyUI left panel ^> Workflows (anima/sdxl <TARGET_CHAR>, linked 2026-09-22)
 echo   (open it in the browser AFTER this window says ready)
 echo ============================================
 

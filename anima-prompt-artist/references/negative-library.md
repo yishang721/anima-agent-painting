@@ -12,10 +12,10 @@
 | **从零线 · 脚入画（261204 起）** | `neg_feet.txt` | = `neg_centered_ok.txt` + 脚部专项 + `fewer digits, missing limb`。261204 项目规范「补负向串」后落盘 |
 | 浅景深批（主体要实、背景要糊） | `g15_neg_dof.txt` | = 默认 + `blurry face, blurry subject`，但**仍含** `centered composition`（旧口径） |
 
-现行默认全文（12-02 批内联版，可直接复制）：
+现行默认全文（261207 并入防六指与手部畸形护盾，可直接复制）：
 
 ```
-worst quality, low quality, score_1, score_2, score_3, blurry, jpeg artifacts, text, watermark, username, signature, female, bad anatomy, bad hands, extra digits, deformed face, extra fingers, fused fingers, artist name, flat lighting, generic background, boring composition, lifeless expression, empty eyes, stiff pose, (text:1.3), (watermark:1.3), (signature:1.4), (artist name:1.3), (date:1.4), (timestamp:1.4), english text, logo, patreon username, web address
+worst quality, low quality, score_1, score_2, score_3, blurry, jpeg artifacts, text, watermark, username, signature, female, bad anatomy, bad hands, extra digits, deformed face, extra fingers, fused fingers, six fingers, deformed hand, artist name, flat lighting, generic background, boring composition, lifeless expression, empty eyes, stiff pose, (text:1.3), (watermark:1.3), (signature:1.4), (artist name:1.3), (date:1.4), (timestamp:1.4), english text, logo, patreon username, web address
 ```
 
 ## 二、8 个文件对照（代际关系）
@@ -35,7 +35,7 @@ worst quality, low quality, score_1, score_2, score_3, blurry, jpeg artifacts, t
 
 | 段 | 追加词 | 什么时候加 |
 |---|---|---|
-| 手部专项 | `extra fingers, six fingers, fused fingers, deformed hand` | 画面有近景大手/持物手/多指靶子（如 G9_a 六指） |
+| 手部专项（已并入默认） | `six fingers, deformed hand`（已进默认串）＋ 按需补充 `extra hands, floating hand` | 现行默认串已内置防六指与手部畸形词，双臂/持物高危再补第三人肢体专项 |
 | 第三人肢体专项 | `extra hands, third hand, extra arms, floating hand` | 画外手、递东西、多人同框、抱人（手臂任务清点） |
 | 腿部专项 | `missing leg, missing limbs, extra limbs, fused legs` | 跪姿、跑跳、抬腿、腿出画（膝盖写 `both legs visible`） |
 | **脚部专项（261204 新增）** | `bad feet, extra toes, missing toes, fused toes, bad toes` + 通用补 `fewer digits, missing limb` | **脚入画的全身图必带**。261204 实测：补这段前 F47c 茶园赤脚脚趾畸形；补后 F49a 凉鞋全身、F49g 赤脚全身、F50a 泡脚三张脚趾全部正常 |

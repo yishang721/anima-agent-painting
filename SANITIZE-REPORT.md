@@ -46,11 +46,15 @@
 | 模型仓 / ComfyUI 根 | 本机模型仓与整合包绝对路径 | `<MODEL_ROOT>\` / `<COMFY_SUITE>\` |
 | 目录别名 | 本机整合包子目录名 | `anima-stack`（fallback 为 `anima-stack-legacy`） |
 
-新增文件：`workflows/` 五张主力工作流 JSON + `启动ComfyUI_空白模板.bat`，均按上表脱敏。触发词 `<TARGET_CHAR>` 是占位符，读者换成自己 LoRA 的触发词即可（`yixiaoshang` 在本机 Qwen3 tokenizer 里会被切碎，本就靠通用英文工作）。
+新增文件：`workflows/` 五张主力工作流 JSON + `启动ComfyUI_空白模板.bat`，均按上表脱敏。触发词 `<TARGET_CHAR>` 是占位符，读者换成自己 LoRA 的触发词即可（自造触发词在 Qwen3 tokenizer 里会被切碎，本就靠通用英文工作）。
 
 ## 扫描结果
 
 最终八类扫描：人名 / 绝对盘符 / 邮箱 / 密钥 / 私库名 / 内网域名 / 逆向细节 **全部 0 命中**。
+
+## 第三轮同步（2026-12-07）
+
+同步 `anima-prompt-artist` 母本更新的 8 个文件（`SKILL.md`、`anima-dialect.md`、`from-zero-checklist.md`、`negative-library.md`、`recipe-cards.md`、`scene-ledger.md`、`snapref-migration-guide.md`、`verdict-log.md`），并顺手清除了上一轮残留在 `from-zero-checklist.md`、`启动ComfyUI_空白模板.bat` 与本报告中的旧实验目录名与明文触发词。新增参考图与实拍素材名已脱敏为 `hardware_closeup.png` / `角色实拍参考图` / `项目方判定`。
 
 - 数字 ID 类 1 处例外：`workflows/从零出图_推荐档位.json` 的 KSampler `widgets_values[0]` 是一个 9 位 seed 整数，是正常出图参数，非隐私数据。扫描器白名单只匹配 `seed` 关键字 + 数字的格式，裸数字落在规则之外，属误报，登记在此。
 - `config.local.json` 的 `.local` 后缀是配置文件名，非内网域名；`127.0.0.1` 是本地回环，非内网地址。
