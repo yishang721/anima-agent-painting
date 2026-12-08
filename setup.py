@@ -20,7 +20,7 @@ CONFIG = ROOT / "config.local.json"
 TEXT_EXT = {".md", ".py", ".json", ".txt", ".example"}
 
 # 这些是通用示例标记，不是路径，不做替换
-SKIP_TOKENS = {"<YYMMDD>"}
+SKIP_TOKENS = {"<YYMMDD>", "<YYYY>", "<MM>"}
 
 
 def load_config():

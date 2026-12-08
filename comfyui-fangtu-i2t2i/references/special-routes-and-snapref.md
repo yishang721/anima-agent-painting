@@ -350,7 +350,7 @@ wool_style_28_final.safetensors               @0.7
 02_style\anima-base-1-masterpiece-v51.safetensors @0.5     总 3.3
 画幅 1088×1904 ｜ 30 步 ｜ CFG 4.0 ｜ dpmpp_2m_sde_gpu / simple
 ```
-真源照抄 `<DELIVERY_DIR>\261129\从零_workflows_261129.json`。
+真源照抄 `<DELIVERY_DIR>\2026\11\261129\从零_workflows_261129.json`。
 
 **提示词** = 照抄该张从零范本的 POS/NEG，只按 artist §14.3 换角色段。
 
@@ -373,8 +373,8 @@ wool_style_28_final.safetensors               @0.7
 
 ### 已验证成品（可直接参考）
 
-- `<DELIVERY_DIR>\261206\目标角色_极简白底_藏青水手服_G9c_SnapRef身份通道_s44.png`
-- `<DELIVERY_DIR>\261206\目标角色_古风糖葫芦_石栏灯笼双光_G9v1_SnapRef身份通道_s42.png`
+- `<DELIVERY_DIR>\2026\12\261206\目标角色_极简白底_藏青水手服_G9c_SnapRef身份通道_s44.png`
+- `<DELIVERY_DIR>\2026\12\261206\目标角色_古风糖葫芦_石栏灯笼双光_G9v1_SnapRef身份通道_s42.png`
 
 ### 排障
 

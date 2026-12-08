@@ -289,10 +289,10 @@ around him blur into dark green shapes.
 
 ### 11.1 成品清单：白盒化（**每批必须生成，默认动作**）
 
-成品进 `<DELIVERY_DIR>\<批>\` 之后，**立刻**跑：
+成品进 `<DELIVERY_DIR>\<YYYY>\<MM>\<批>\` 之后，**立刻**跑：
 
 ```bash
-python scripts/make_ledger.py "<DRAW_ROOT>/sd-webui-aki/<DELIVERY_DIR>/<批>" --params
+python scripts/make_ledger.py "<DRAW_ROOT>/sd-webui-aki/<DELIVERY_DIR>/<YYYY>/<MM>/<批>" --params
 ```
 
 | 产物 | 内容 |

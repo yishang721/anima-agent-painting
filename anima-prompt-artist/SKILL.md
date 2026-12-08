@@ -77,4 +77,4 @@ $SKILL = "<SKILLS_DIR>\anima-prompt-artist"
 
 - 提交前过 `references/from-zero-checklist.md`（20 条）与 G9–G16 QA 九关（手足 2–4 倍核验、双臂任务加 `both arms visible`、水体/玻璃防混染与鬼影、无多余物体）。
 - **先多抽、后锁 seed 单改**：复杂手足或新场景先出 2–4 个随机 seed 筛构图拓扑，满意构图后再**锁该 seed 每次只改一个变量**返修（不靠 1 seed 盲赌或盲堆负面）。
-- 交付至 `<DELIVERY_DIR>\<YYMMDD>\` 并**默认生成白盒对照清单**（含参数、提示词与每批 `recipe-cards.md` 卡 id）。
+- 交付至 `<DELIVERY_DIR>\<YYYY>\<MM>\<YYMMDD>\` 并**默认生成白盒对照清单**（含参数、提示词与每批 `recipe-cards.md` 卡 id）。

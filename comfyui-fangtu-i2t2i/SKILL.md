@@ -26,7 +26,7 @@ agent_created: true
 | ComfyUI 服务与 input/output | `127.0.0.1:8188`（`launch_official.bat`）｜参考图放 `H3\user_data\input\`（非 `ComfyUI\input\`）｜输出在 `user_data\output` |
 | 选型与预检脚本 | `scripts/list_options.py`、`scripts/preflight.py`（开跑必跑预检，30 秒） |
 | 打标、去重与探测脚本 | `scripts/tag_to_prompt.py`、`scripts/merge_dual_tag.py`、`scripts/render_metrics.py`、`scripts/render_probe.py`、`scripts/text_probe.py` |
-| 从零/迁移融合参考 | `<DELIVERY_DIR>\261129\从零_workflows_261129.json`、`anima-stack\ai-lora\docs\人物迁移_261206_第二批\角色迁移_工作流_261206.json` |
+| 从零/迁移融合参考 | `<DELIVERY_DIR>\2026\11\261129\从零_workflows_261129.json`、`anima-stack\ai-lora\docs\人物迁移_261206_第二批\角色迁移_工作流_261206.json` |
 
 ## 阵营与方言速查（选底模先读对应 `.txt`）
 
@@ -41,13 +41,13 @@ agent_created: true
 0. list_options 问清「单一/融合」+ 五类配置 → 1. 读说明牌 → 2. preflight 预检 → 3. 复制指定源图到 selected/
 → 4. WD14 双阈值(.txt=0.25/0.1, .hi.txt=0.40/0.40) + render_metrics + text_probe + 机械去重
 → 5. 组装三段式（前缀 + 身份/触发词 + 标签体） → 6. 选定画幅桶(9:16=720×1280/1088×1904, 2:3=832×1216)
-→ 7. 串行出图（i2i d0.65 主路径 / 指定分支见下表） → 8-10. 交付 <DELIVERY_DIR>\<YYMMDD> + 对照拼图 + 清过程区
+→ 7. 串行出图（i2i d0.65 主路径 / 指定分支见下表） → 8-10. 交付 <DELIVERY_DIR>\<YYYY>\<MM>\<YYMMDD> + 对照拼图 + 清过程区
 ```
 
 | 任务场景 | 走哪个分支 | 详规与命令查看 |
 |---|---|---|
 | 渲染维度识别、机械去重表、带字区域探测 | §4b–§4d 标准链路 | `references/wd14-and-render-probe.md` |
-| 默认单一档（far / brush3 / tiaoliang）与 t2i T3b 基线 | i2i `d0.65`（或 t2i `dpmpp_2m_sde_gpu`） | `<DELIVERY_DIR>\261204` 现行 `fang 1.1+tiaoliang 1.1+wool 0.8+mp 0.5` |
+| 默认单一档（far / brush3 / tiaoliang）与 t2i T3b 基线 | i2i `d0.65`（或 t2i `dpmpp_2m_sde_gpu`） | `<DELIVERY_DIR>\2026\12\261204` 现行 `fang 1.1+tiaoliang 1.1+wool 0.8+mp 0.5` |
 | 多风格融合轮换（主档 1.4+辅 0.7×2+mp 0.5 或 3.5/3.1） | §7f 融合分支（`run_fangtu.py` 最多 6 LoRA） | `references/special-routes-and-snapref.md` |
 | **角色跨画风 / OC 迁移** | **双参考 `SnapRefSimple` / 3+特写 `SnapRef stitch OC路线`**（不挂角色 LoRA，同姿态全身+领口特写，禁 `clear` 防透明环） | `references/special-routes-and-snapref.md` |
 | 旧换 OC（无参考节点）/ 扩图 / 1:1 改竖幅 / LLLite | §7e / §7g / §7h / §7j 专项配方与排障 | `references/special-routes-and-snapref.md` |

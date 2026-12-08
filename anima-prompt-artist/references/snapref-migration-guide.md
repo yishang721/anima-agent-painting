@@ -14,7 +14,7 @@
 总 3.3；画幅 1088×1904；30 步 CFG 4.0；`dpmpp_2m_sde_gpu` / simple），
 **同样的角色 LoRA 会把背景染成高饱和蓝金云、笔锋变硬**；而**不挂角色 LoRA** 时画面 100% 是源的画法。
 
-→ **出图前先确认源**：可使用已验证的「从零」成品真源（`<DELIVERY_DIR>\261129\从零_workflows_261129.json` ＋ `从零创作成品清单_261129.txt`），
+→ **出图前先确认源**：可使用已验证的「从零」成品真源（`<DELIVERY_DIR>\2026\11\261129\从零_workflows_261129.json` ＋ `从零创作成品清单_261129.txt`），
 或直接套用现行主线模板（`workflows\人物迁移_多特写拼图_SnapRefStitch.json` / `人物迁移_双参考_SnapRefSimple.json`）并按 `references/recipe-cards.md` 现行画风卡填权重。
 **照抄已验证工作流与配置卡，不要照抄记忆。**
 

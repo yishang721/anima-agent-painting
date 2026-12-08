@@ -36,7 +36,7 @@ agent_created: true
 | 底模 | `waiANIMA_v10Base10.safetensors` / `anima_baseV10.safetensors`（28L，与 28 层 LoRA 同阵营） |
 | 文本编码器 / VAE | `qwen_3_06b_base.safetensors` / `qwen_image_vae.safetensors` |
 | ComfyUI | `<COMFY_SUITE>\H3\ComfyUI-MiniMaxH3-Turbo`（8188，`launch_official.bat`） |
-| 成品 | `<DRAW_ROOT>\sd-webui-aki\output\<YYMMDD>\` |
+| 成品 | `<DRAW_ROOT>\sd-webui-aki\output\<YYYY>\<MM>\<YYMMDD>\` |
 | 过程区 | `…\workspace\编辑_<YYMMDD>\`（mask / raw / metrics / 脚本副本） |
 
 `PY` = `…\H3\ComfyUI-MiniMaxH3-Turbo\python_env\python.exe`（有 numpy/PIL/torch；系统 python 没有 numpy）

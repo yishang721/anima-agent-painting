@@ -127,8 +127,9 @@ for p in files:
     if wf:
         wfmap[os.path.basename(p)] = wf
 
+rel_batch = f"20{batch[:2]}\\{batch[2:4]}\\{batch}" if re.match(r"^\d{6}", batch) else batch
 header = (f"从零创作成品清单（{batch}，白盒版）\n"
-          f"规矩：成品 → output\\{batch}\\；命名=从零_意象_动作_批号_seed\n"
+          f"规矩：成品 → output\\{rel_batch}\\；命名=从零_意象_动作_批号_seed\n"
           f"参数全部取自 PNG 内嵌 ComfyUI workflow；每张的原始工作流见 从零_workflows_{batch}.json\n"
           f"「其它」行列出非标准节点（模型采样位移、FreeU、条件注入等），凡带参数的节点都会被记录。\n\n")
 
